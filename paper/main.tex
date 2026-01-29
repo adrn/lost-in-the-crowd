@@ -179,11 +179,11 @@ so that the equations of motion can be written in component form as
 \end{align}
 which can also be written in terms of the Oort constants and local frequencies of disk
 orbits \citep[e.g.,][]{TODO}.
-We write it in this form here to make explicit that this can be considered as a
-linear (stochastic) differential equation of the form $\dot{\vec{w}} = \mat{A} \,
-\vec{w} + \mat{B} \, \vec{\eta}(t)$, where $\vec{w}$ is the state vector, $\mat{A}$ is
-the drift matrix, $\mat{B}$ is the noise injection matrix, and $\vec{\eta}(t)$ is a
-time-dependent forcing or stochastic process. \todo{double check terminology here.}
+We write it in this form here to make explicit that this can be considered as a linear
+(stochastic) differential equation of the form $\dot{\vec{w}} = \mat{A} \, \vec{w} +
+\vec{\eta}(t)$, where $\vec{w}$ is the state vector, $\mat{A}$ is the drift matrix, and
+$\vec{\eta}(t)$ is a time-dependent forcing or stochastic process.
+%\todo{double check terminology here.}
 
 In our setup, the 6-dimensional state vector is
 \begin{equation}
@@ -212,17 +212,54 @@ given by
 \end{align}
 where $\mat{I}$ is the $3 \times 3$ identity matrix and $\mat{0}$ is the $3 \times 3$
 zero matrix, and $\mat{M}$ is sometimes referred to as the effective tidal tensor.
-The forcing term, $\mat{B} \, \vec{\eta}(t)$, must only enter in the velocity terms of
-the state vector, so the $6 \times 3$ noise injection matrix and the 3-dimensional
-forcing vector are given by
+The forcing term $\vec{\eta}(t)$ must only enter in the velocity terms of
+the state vector, so the forcing vector is given by
 \begin{align}
-  \mat{B} &=
+  \vec{\eta}(t) &=
     \transp{\begin{pmatrix}
-      \mat{0} & \mat{I}
-    \end{pmatrix}}\\
-  \vec{\eta}(t) &= \vec{f}(t) \quad .
+      \mat{0} & \vec{f}(t)
+    \end{pmatrix}}
 \end{align}
+where we assume that $\vec{f}(t)$ is a stochastic process with some known statistical
+properties that acts only on the velocities.
 
+As introduced above, we imagine that the forcing term $\vec{f}(t)$ results from
+perturbations from, for example, passing stars, substructures, or periodic forcing from
+the Galactic bar or spiral arms.
+We assume that the forcing is a stationary random process that can be characterized by
+its cross-power spectral density matrix $\mat{S}_{\vec{f}}(\omega)$, defined as the
+Fourier transform of the correlation matrix
+\begin{equation}
+  \mat{S}_{\vec{f}}(\omega) =
+    \int_{-\infty}^{\infty} \mean{\vec{f}(t) \, \transp{\vec{f}}(t + \tau)}
+      \, e^{-i \omega \tau} \, \dd\tau \quad .
+\end{equation}
+For isotropic forcing (e.g., stellar encounters from random directions), this reduces to
+a scalar power spectrum times the identity matrix.
+Anisotropic forcing, such as from a rotating bar, requires the full matrix form.
+For convenience, we also define
+\begin{equation}
+  \mat{S}_{\vec{\eta}}(\omega) =
+    \begin{pmatrix}
+      \mat{0} & \mat{0} \\
+      \mat{0} & \mat{S}_{\vec{f}}(\omega)
+    \end{pmatrix} \quad ,
+\end{equation}
+
+With this setup, the power spectrum of the response in the state vector $\vec{w}$ can be
+written in terms of the transfer function $\mat{H}(\omega)$ of the system as
+\begin{equation}
+  \mat{S}_{\vec{w}} =
+    \mat{H}(\omega) \, \mat{S}_{\vec{\eta}} \, \mat{H}^\dagger(\omega),
+\end{equation}
+where the transfer function is given by
+\begin{equation}
+  \mat{H}(\omega) =
+    (i\,\omega \, \mat{I} - \mat{A})^{-1}
+\end{equation}
+and determines how each frequency component of the input forcing maps to the output
+state (i.e., the evolution of the position and velocity differences of the disrupted
+binary).
 
 \todo{the linearized equations of motion, introduce the forcing / noise as a general time-dependent perturbation with some correlation structure (power spectrum), }
 
