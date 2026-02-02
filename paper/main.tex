@@ -3,7 +3,7 @@
 
 \documentclass[twocolumn]{AASTeX7/aastex701}
 
-\shorttitle{TODO: short title}
+\shorttitle{Lost in the Crowd I}
 \shortauthors{Price-Whelan et al.}
 
 \usepackage{preamble/preamble-adrn}
@@ -55,6 +55,20 @@ Motivation: study how disrupted wide binaries evolve up to the point where they 
 hard to distinguish from random pairings of field stars. Probably somewhere between
 $10$--$100~\unit{\parsec}$.
 
+Our approach is related to, but distinct from, the linear response theory developed for
+stellar systems \citep[e.g.,][]{Tremaine:1984, Weinberg:1989}.
+That formalism computes the collective response of a stellar distribution function to
+external perturbations, including the self-gravity of the induced density response.
+Here, the ``system'' under consideration is far simpler: a single disrupted binary,
+treated as two test particles in an external Galactic potential with no mutual
+interaction.
+The relevant state vector is the six-dimensional relative phase-space separation, not a
+distribution function.
+This simplification reduces the problem to a standard driven linear system, solvable by
+elementary methods, while retaining the essential physics: the transfer function
+$\mat{H}(\omega)$ has poles at the natural frequencies of the tidal dynamics,
+determining which components of the stochastic forcing couple most efficiently to the
+binary's evolution.
 
 \section{Setup and Dynamics Review}
 \label{sec:setup}
@@ -204,7 +218,7 @@ term from the rotating frame, and $\mat{C}$ is the Coriolis matrix.
 
 The general solution to Equation~\ref{eq:linear-eom} is
 \begin{equation}
-  \vec{w}(t) = e^{\mat{A}\,t} \, \vec{w}_0
+  \vec{w}(t) = e^{\mat{A}\,t} \, \vec{w}_0 \label{eq:linear-solution}
     = \sum_k^6 c_k \, e^{\lambda_k t} \, \vec{u}_k \quad ,
 \end{equation}
 where $\lambda_k$ and $\vec{u}_k$ are the eigenvalues and eigenvectors of
@@ -239,7 +253,7 @@ static potential $\Phi$.
 With the forcing term included, the first-order equation of motion
 (Equation~\ref{eq:linear-eom}) becomes
 \begin{equation}
-  \dot{\vec{w}} = \mat{A} \, \vec{w} + \vec{\eta}(t)
+  \dot{\vec{w}} = \mat{A} \, \vec{w} + \vec{\eta}(t) \label{eq:linear-eom-forced}
 \end{equation}
 where $\mat{A}$ is the same as before (Equation~\ref{eq:A}), and the 6-dimensional forcing vector acts only on the velocity components and is defined as
 \begin{align}
@@ -256,16 +270,22 @@ As introduced above, we imagine that the forcing term $\vec{f}(t)$ results from
 perturbations from, for example, passing stars, substructures, or periodic forcing from
 large-scale Galactic structures.
 If the forcing is a stationary random process, it can be characterized by its
-cross-power spectral density matrix $\mat{S}_{\vec{f}}(\omega)$, defined as the Fourier
-transform of the correlation matrix
+autocorrelation matrix
+\begin{equation}
+  \mat{R}_{\vec{f}}(\tau) \equiv \mean{\vec{f}(t)\,\transp{\vec{f}}(t+\tau)} \quad ,
+\end{equation}
+which depends only on the lag $\tau$ for a stationary process. \todo{cite relevant
+Wiener, Khinchin, Kolmogorov?}
+The cross-power spectral density matrix $\mat{S}_{\vec{f}}(\omega)$ is defined as the
+Fourier transform of the autocorrelation,
 \begin{equation}
   \mat{S}_{\vec{f}}(\omega) =
-    \int_{-\infty}^{\infty} \mean{\vec{f}(t) \, \transp{\vec{f}}(t + \tau)}
+    \int_{-\infty}^{\infty} \mat{R}_{\vec{f}}(\tau)
       \, e^{-i \omega \tau} \, \dd\tau \quad .
 \end{equation}
 For isotropic forcing (e.g., stellar encounters from random directions), this reduces to
 a scalar power spectrum times the identity matrix (white noise forcing is a special case
-of this).\todo{or is it equivalent?}
+of this where $R(\tau) \propto \delta(\tau)$ and $S(\omega) = \mathrm{const.}$).
 Anisotropic forcing, such as from a rotating bar, requires the full matrix form.
 For convenience, we also define
 \begin{equation}
@@ -293,17 +313,57 @@ and determines how each frequency component of the input forcing maps to the out
 state (i.e., the evolution of the position and velocity differences of the disrupted
 binary).
 
-These eigenvalues determine the poles of the transfer function
-$\mat{H}(\omega) = (i\omega\mat{I} - \mat{A})^{-1}$: poles occur at
-$\omega = 0, \pm\kappa, \pm\nu$.
-Forcing at frequencies near these natural frequencies couples most efficiently to the
-system, a point we return to in \todo{ref}.
+The eigenvalues of $\mat{A}$ determine the poles of the transfer function
+$\mat{H}(\omega)$, which we know from Section~\ref{sec:shearing-sheet} occur at $\omega
+= 0, \pm\kappa, \pm\nu$.
+Forcing at frequencies near these natural frequencies (i.e., resonant forcing) couples
+efficiently to the system \citep[e.g.,][]{Yavetz:2025}.
+
+While the power spectrum $\mat{S}_{\vec{w}}(\omega)$ characterizes the frequency-domain
+response and is useful for intuition-building, we are ultimately interested in the
+time-domain evolution of the phase-space covariance matrix $\mat{\Sigma}_{\vec{w}}(t)$,
+which describes how an ensemble of disrupted binaries spreads in phase space as a
+function of time since disruption.
+This covariance matrix is given by
+\begin{equation}
+  \mat{\Sigma}_{\vec{w}}(t) =
+    \mean{(\vec{w}(t) - \mean{\vec{w}(t)}) \,
+          \transp{(\vec{w}(t) - \mean{\vec{w}(t)})}}
+\end{equation}
+where $\vec{w}(t)$ is the solution to Equation~\ref{eq:linear-eom-forced} at time $t$
+and $\mean{\vec{w}(t)}$ is the mean state at time $t$.
+The general solution to the forced linear system with initial condition $\vec{w}_0$ is
+given by
+\begin{equation}
+  \vec{w}(t) = e^{\mat{A}t} \vec{w}_0 +
+    \int_0^t e^{\mat{A}(t-s)} \vec{\eta}(s) \, \dd s  \label{eq:linear-forced-solution}
+\end{equation}
+where the first term is the deterministic evolution under the tidal dynamics, and the
+second term encodes the cumulative effect (up to time $t$) of the stochastic forcing.
+
+If the forcing $\vec{\eta}(t)$ is a zero-mean process, then the mean state evolves
+deterministically as $\mean{\vec{w}(t)} = e^{\mat{A} t} \, \vec{w}_0$ (i.e. the same as
+Equation~\ref{eq:linear-solution}, because the forcing averages out).
+
+
+The forcing in realistic Galactic environments is not strictly isotropic because the
+velocity dispersion of disk stars and material is anisotropic.
+This can lead to both anisotropic covariance (different diffusion rates in different
+directions) and, in principle, a non-zero mean forcing that would add a systematic drift
+to $\mean{\vec{w}(t)}$.
+Fortunately, the covariance matrix $\mat{\Sigma}_{\vec{w}}(t)$ depends only on the
+zero-mean fluctuations of the forcing.
+
+
+
+\begin{equation}
+  \mat{\Sigma}(t) = \int_0^t \int_0^t e^{\mat{A}(t-s)} \mat{R}_{\vec{\eta}}(s - s') e^{\mat{A}^\top(t-s')} \, \dd s \, \dd s' \quad ,
+\end{equation}
+
 
 
 \textbf{Transfer function formalism}
 \begin{itemize}
-  \item Derive the transfer function $\mat{H}(\omega) = (i\omega\mat{I} - \mat{A})^{-1}$
-  \item Response PSD: $\mat{S}_{\vec{w}}(\omega) = \mat{H}(\omega) \, \mat{S}_{\vec{\eta}}(\omega) \, \mat{H}^\dagger(\omega)$
   \item Time-dependent covariance $\mat{\Sigma}(t)$ as an integral over the forcing PSD weighted by the finite-time transfer function
 \end{itemize}
 
@@ -473,9 +533,22 @@ forcing frequency.
 \begin{acknowledgments}
 \todo{Write this.}
 
-Ryan Rubenzahl
+We thank
+David W. Hogg,
+Ryan Rubenzahl,
+Martin Weinberg,
+\todo{who else?}
+for helpful discussions that led to this work.
 
-Statement about how Claude was used.
+The lead author's position on using AI tools in research and writing can be summarized
+as: use them as you would use a colleague.
+They can help with brainstorming, literature review, and organizing ideas, but the core
+intellectual work, derivations, and writing should be done by the authors themselves.
+As such, this work made use of Claude (Anthropic) as a tool to help provide entrypoints
+into the relevant literature and to help brainstorm the scope and outline of this
+work.
+All text was written by the authors, all derivations were done by the authors, and the
+associated code was developed using GitHub copilot as an assistant.
 
 \end{acknowledgments}
 
