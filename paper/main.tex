@@ -12,7 +12,7 @@
 
 \title{
   Lost in the Crowd: \\
-  The impact of dynamical noise on the evolution of disrupted wide binary stars
+  The impact of gravitational noise on the evolution of disrupted wide binary stars
 }
 
 \author[orcid=0000-0003-0872-7098]{Adrian M. Price-Whelan}
@@ -46,7 +46,6 @@ subhalos, and other sources.
 
 % =====================================================================================
 
-%--------------------------------------------------------------------
 \section{Introduction}
 \label{sec:intro}
 
@@ -56,7 +55,7 @@ Motivation: study how disrupted wide binaries evolve up to the point where they 
 hard to distinguish from random pairings of field stars. Probably somewhere between
 $10$--$100~\unit{\parsec}$.
 
-%--------------------------------------------------------------------
+
 \section{Setup and Dynamics Review}
 \label{sec:setup}
 
@@ -81,23 +80,14 @@ The equation of motion of the relative separation is then
   \ddot{\vec{\delta}} &=
     - \nabla \Phi(\vec{x}_1)
     + \nabla \Phi(\vec{x}_2)
-    + \vec{f}(t)  \label{eq:eom1} \\
-  &= \vec{f}_{\mathrm{tidal}} + \vec{f}(t) \quad ,
+    \equiv \vec{f}_{\mathrm{tidal}} \quad . \label{eq:eom1}
 \end{align}
-where $\vec{f}(t)$ represents the acceleration from anything not captured by the smooth,
-static potential $\Phi$.
-For example, $\vec{f}(t)$ could represent stochastic perturbations from passing stars,
-molecular clouds, dark matter substructure, or periodic forcing from the Galactic bar,
-or global secular changes to the potential.
 
 When the relative separation $\vec{\delta}$ is small compared to the scale over which
 the Galactic potential varies, we can Taylor expand the potential difference that
 appears in Equation~\ref{eq:eom1} and keep only the leading-order term,
 \begin{equation}
-  \vec{f}_{\mathrm{tidal}} =
-    - \nabla \Phi(\vec{x}_1)
-    + \nabla \Phi(\vec{x}_2)
-    \approx -\mat{T} \cdot \vec{\delta} \quad ,
+  \vec{f}_{\mathrm{tidal}} \approx -\mat{T} \cdot \vec{\delta} \quad ,
 \end{equation}
 where the tidal tensor $\mat{T}$ is defined as
 \begin{equation}
@@ -123,19 +113,18 @@ For a pair of stars orbiting in the Galactic disk, the smallest relevant scale i
 vertical scale height of the disk, which is around a few hundred parsecs \citep{TODO}.
 In the stellar halo, the relevant scale is the scale radius of the dark matter halo,
 which is significantly larger (of order 10 kpc; \citealt{TODO}).
-Thus, for pairs with separations up to a few tens of parsecs, this linearized
-approximation should be accurate.
-\todo{Should we do a better job quantifying the induced error?}
+Thus, for pairs with separations up to a few tens of parsecs in the disk, and a few
+hundred parsecs in the halo, this linearized approximation should be accurate.
 
-The eigenvalues and eigenvectors of the tidal tensor determine the character of motion
-of the relative separation, as is standard in orbital stability analysis.
-Positive eigenvalues correspond to a restoring force, which leads to oscillatory motion
-along the corresponding eigenvector direction, while negative eigenvalues correspond to
-a repulsion that leads to exponential growth of the relative separation along the
-corresponding direction.
-However, in general, the tidal tensor is time-dependent in that it is evaluated at the
-barycenter position of a pair of stars under consideration, and the barycenter orbits
-within the Galaxy.
+The eigenvalues of the tidal tensor determine the character of motion along each
+principal direction: positive eigenvalues $T_i > 0$ correspond to oscillation with a
+frequency $\sqrt{T_i}$, while negative eigenvalues $T_i < 0$ correspond to exponential
+growth at rate $\sqrt{|T_i|}$.
+In general, the tidal tensor is time-dependent in that it depends on the barycenter
+position of the stars under consideration, and the barycenter orbits within the Galaxy.
+
+
+\subsection{The Shearing Sheet} \label{sec:shearing-sheet}
 
 A common approximation for simplifying and studying the dynamics of pairs or ensembles
 of stars in the Galaxy is to work in the ``shearing sheet'' or epicyclic approximation
@@ -147,26 +136,25 @@ The tidal tensor is then constant and diagonal, but the equations of motion incl
 additional fictitious forces because of the rotating reference frame.
 This approximation is mainly valid for stars in the Galactic disk with small
 eccentricities and vertical excursions.
-For this work, we will mainly focus on wide binaries in the disk. \todo{discuss halo
-case in the discussion?} \todo{Audit abstract and make sure it focuses on disk stars.}
 
 \todo{audit signs - I want x to point from Sun to GC, not radially}
-In the shearing sheet approximation, including the (yet unspecified) noise forcing
-$\vec{f}(t)$ from Equation~\ref{eq:eom1}, the equations of motion for the relative
-separation can be written (generically) as
+The equations of motion for the relative separation in any time-dependent reference
+frame can be written as
 \begin{align}
   \vec{\ddot{\delta}} &\approx -\mat{T} \cdot \vec{\delta}
     - 2 \, \vec{\Omega} \times \vec{\gamma}  % coriolis
     - \vec{\Omega} \times (\vec{\Omega} \times \vec{\delta})  % centrifugal
-    + \vec{f}(t)
+    - \dot{\vec{\Omega}} \times \vec{\delta}  % euler
+    \label{eq:eom-timedep}
+    \quad .
 \end{align}
-where
+In the shearing sheet approximation, the rotation vector $\vec{\Omega}$ is constant,
 \begin{align}
   \vec{\Omega} &= \transp{\begin{pmatrix}
     0 & 0 & \Omega
-  \end{pmatrix}}
+  \end{pmatrix}} \quad ,
 \end{align}
-so that the equations of motion can be written in component form as
+so the equations of motion can be written in component form as
 \begin{align}
   \begin{pmatrix}
     \ddot{\delta}_x \\ \ddot{\delta}_y \\ \ddot{\delta}_z
@@ -175,33 +163,33 @@ so that the equations of motion can be written in component form as
       (\Omega^2 - T_{xx}) \, \delta_x + 2 \, \Omega \, \dot{\delta}_y\\
       (\Omega^2 - T_{yy}) \, \delta_y - 2 \, \Omega \, \dot{\delta}_x\\
       - T_{zz} \, \delta_z
-    \end{pmatrix} + \vec{f}(t) \quad ,
+    \end{pmatrix} \quad ,
 \end{align}
 which can also be written in terms of the Oort constants and local frequencies of disk
 orbits \citep[e.g.,][]{TODO}.
-We write it in this form here to make explicit that this can be considered as a linear
-(stochastic) differential equation of the form $\dot{\vec{w}} = \mat{A} \, \vec{w} +
-\vec{\eta}(t)$, where $\vec{w}$ is the state vector, $\mat{A}$ is the drift matrix, and
-$\vec{\eta}(t)$ is a time-dependent forcing or stochastic process.
-%\todo{double check terminology here.}
 
-In our setup, the 6-dimensional state vector is
+For reasons that will become clear below, we rewrite the second-order differential
+equations above as a system of first-order differential equations by defining the
+6-dimensional state vector
 \begin{equation}
-  \vec{w} = \transp{(\vec{\delta}, \vec{\gamma})}
+  \vec{w} = \transp{(\vec{\delta}, \vec{\gamma})},
 \end{equation}
-and for the shearing sheet equations of motion above, the $6 \times 6$ drift matrix is
-given by
+so that the equations of motion can be written simply as
+\begin{equation}
+  \dot{\vec{w}} = \mat{A} \, \vec{w} \label{eq:linear-eom}
+\end{equation}
+where the $6 \times 6$ matrix $\mat{A}$ is defined as given by
 \begin{align}
   \mat{A} &=
     \begin{pmatrix}
       \mat{0} & \mat{I} \\
-      \mat{M} & \mat{C}
-    \end{pmatrix} \\
-  \mat{M} &=
+      -\tilde{\mat{T}} & \mat{C}
+    \end{pmatrix} \label{eq:A} \\
+  \tilde{\mat{T}} &=
     \begin{pmatrix}
-      \Omega^2 - T_{xx} & 0 & 0 \\
-      0 & \Omega^2 - T_{yy} & 0 \\
-      0 & 0 & -T_{zz}
+      T_{xx} - \Omega^2 & 0 & 0 \\
+      0 & T_{yy} - \Omega^2 & 0 \\
+      0 & 0 & T_{zz}
     \end{pmatrix} \\
   \mat{C} &=
     \begin{pmatrix}
@@ -210,8 +198,74 @@ given by
       0 & 0 & 0
     \end{pmatrix} \quad ,
 \end{align}
-where $\mat{I}$ is the $3 \times 3$ identity matrix and $\mat{0}$ is the $3 \times 3$
-zero matrix, and $\mat{M}$ is sometimes referred to as the effective tidal tensor.
+where $\mat{0}$ is the $3 \times 3$ zero matrix, $\mat{I}$ is the $3 \times 3$ identity
+matrix, $\tilde{\mat{T}}$ is an effective tidal matrix that includes the centrifugal
+term from the rotating frame, and $\mat{C}$ is the Coriolis matrix.
+
+The general solution to Equation~\ref{eq:linear-eom} is
+\begin{equation}
+  \vec{w}(t) = e^{\mat{A}\,t} \, \vec{w}_0
+    = \sum_k^6 c_k \, e^{\lambda_k t} \, \vec{u}_k \quad ,
+\end{equation}
+where $\lambda_k$ and $\vec{u}_k$ are the eigenvalues and eigenvectors of
+$\mat{A}$, and the coefficients $c_k$ are determined by the initial conditions
+$\vec{w}_0$.
+The eigenvalues of $\mat{A}$ (Equation~\ref{eq:A}) set the natural frequencies of the
+shearing sheet dynamics.
+The six eigenvalues are $\vec{\lambda} = (0, 0, i\,\kappa, -i\,\kappa, i\,\nu, -i\,\nu)$
+where $\kappa$ is the epicyclic frequency and $\nu$ is the vertical frequency
+\citep[e.g.,][]{Binney:2008}.
+For the shearing sheet, the matrix $\mat{A}$ is not diagonalizable because it has a
+double zero (defective) eigenvalue, which corresponds to the secular growth (instead of
+oscillation) from the shear in the $x$--$y$ plane.
+
+\subsection{Binary-centric coordinates} \label{sec:binary-coords}
+
+\todo{be consistent about barycenter vs. center of mass}
+Generic orbits in the Galaxy are not circular, so the barycenter of a typical disrupted
+binary will follow an eccentric orbit with a time-varying tidal field.
+A natural generalization of the shearing sheet for arbitrary orbits is to work in frame
+defined by the instantaneous position and velocity of the barycenter.
+That is, we define an instantaneous coordinate system $(\hat{e}_1, \hat{e}_2,
+\hat{e}_3)$ using the barycentric velocity $\vec{v}_{\mathrm{com}}$ and the
+Galactocentric position $\vec{x}_{\mathrm{com}}$ such that
+\begin{align}
+  \hat{e}_2 &= \frac{\vec{v}_{\mathrm{com}}}{|\vec{v}_{\mathrm{com}}|}, \\
+  \hat{R}   &= \frac{\vec{x}_{\mathrm{com}}}{|\vec{x}_{\mathrm{com}}|}, \\
+  \hat{e}_3 &= \frac{\hat{R} \times \hat{e}_2}{|\hat{R} \times \hat{e}_2|}, \\
+  \hat{e}_1 &= \hat{e}_2 \times \hat{e}_3.
+\end{align}
+so $\hat{e}_2$ points along the direction of motion of the barycenter, $\hat{e}_3$ is
+perpendicular to both the velocity and the Galactocentric radius vector, and $\hat{e}_1$
+completes the right-handed system; We refer to this as the ``binary-centric'' frame.
+For a circular orbit in the disk midplane, these basis vectors are equivalent to the
+$(\hat{x}, \hat{y}, \hat{z})$ directions of the shearing sheet.
+
+This frame is defined purely from the binary's own kinematics, meaning it is applicable
+to any barycenter orbit without constructing a global coordinate system.
+In these coordinates, the shear acts primarily along $\hat{e}_2$, analogous to the
+shearing sheet case where the shear acts along the $y$-direction.
+Distributions of $(\delta_1, \delta_2)$ or $(\delta_1, \delta_3)$ (i.e., the relative
+separation projected into the binary-centric frame) for an ensemble of disrupted
+binaries are expected to elongate along $\hat{e}_2$ due to shear, and the correlation
+between $\gamma_i$ and $\delta_j$ encodes information about the tidal tensor $T_{ij}$
+projected onto this basis.
+
+
+\subsection{Noise and time-dependent forcing} \label{sec:forcing}
+
+where $\vec{f}(t)$ represents the acceleration from anything not captured by the smooth,
+static potential $\Phi$.
+For example, $\vec{f}(t)$ could represent stochastic perturbations from passing stars,
+molecular clouds, dark matter substructure, or periodic forcing from the Galactic bar,
+or global secular changes to the potential.
+
+We write it in this form here to make explicit that this can be considered as a linear
+(stochastic) differential equation of the form $\dot{\vec{w}} = \mat{A} \, \vec{w} +
+\vec{\eta}(t)$, where $\vec{w}$ is the state vector, $\mat{A}$ is the drift matrix, and
+$\vec{\eta}(t)$ is a time-dependent forcing or stochastic process.
+%\todo{double check terminology here.}
+
 The forcing term $\vec{\eta}(t)$ must only enter in the velocity terms of
 the state vector, so the forcing vector is given by
 \begin{align}
@@ -235,7 +289,8 @@ Fourier transform of the correlation matrix
       \, e^{-i \omega \tau} \, \dd\tau \quad .
 \end{equation}
 For isotropic forcing (e.g., stellar encounters from random directions), this reduces to
-a scalar power spectrum times the identity matrix.
+a scalar power spectrum times the identity matrix --- white noise forcing is a special
+case of this.\todo{or is it equivalent?}
 Anisotropic forcing, such as from a rotating bar, requires the full matrix form.
 For convenience, we also define
 \begin{equation}
@@ -246,10 +301,16 @@ For convenience, we also define
     \end{pmatrix} \quad ,
 \end{equation}
 
+These eigenvalues determine the poles of the transfer function
+$\mat{H}(\omega) = (i\omega\mat{I} - \mat{A})^{-1}$: poles occur at
+$\omega = 0, \pm\kappa, \pm\nu$.
+Forcing at frequencies near these natural frequencies couples most efficiently to the
+system, a point we return to in \todo{ref}.
+
 With this setup, the power spectrum of the response in the state vector $\vec{w}$ can be
 written in terms of the transfer function $\mat{H}(\omega)$ of the system as
 \begin{equation}
-  \mat{S}_{\vec{w}} =
+  \mat{S}_{\vec{w}}(\omega) =
     \mat{H}(\omega) \, \mat{S}_{\vec{\eta}} \, \mat{H}^\dagger(\omega),
 \end{equation}
 where the transfer function is given by
@@ -261,8 +322,58 @@ and determines how each frequency component of the input forcing maps to the out
 state (i.e., the evolution of the position and velocity differences of the disrupted
 binary).
 
+\begin{itemize}
+    \item Tidal dynamics in the shearing sheet (disk) and spherical potential (halo)
+    \item Binary-centric coordinate frame: barycentric and difference coordinates, orthonormal triad aligned with direction of motion
+    \item Forcing as a stationary random process characterized by its cross-power spectral density matrix $\mat{S}_{\vec{f}}(\omega)$
+\end{itemize}
+
+\textbf{Transfer function formalism}
+\begin{itemize}
+  \item Derive the transfer function $\mat{H}(\omega) = (i\omega\mat{I} - \mat{A})^{-1}$
+  \item Response PSD: $\mat{S}_{\vec{w}}(\omega) = \mat{H}(\omega) \, \mat{S}_{\vec{\eta}}(\omega) \, \mat{H}^\dagger(\omega)$
+  \item Time-dependent covariance $\mat{\Sigma}(t)$ as an integral over the forcing PSD weighted by the finite-time transfer function
+\end{itemize}
+
+New scope:
+- Use the transfer function framework to predict the covariance matrix of relative
+  velocity as a function of relative separation as a function of time since disruption.
+- Run simulations of ensembles of disrupted binaries in the shearing sheet with
+  stochastic velocity kicks with different power spectra, transform to relative
+  coordinates
+
 \todo{the linearized equations of motion, introduce the forcing / noise as a general time-dependent perturbation with some correlation structure (power spectrum), }
 
+% Plan:
+% - Think of the transfer function stuff as intuition building and analytic
+%   expectations, but numerical simulations of distributions of orbits the real result.
+% - Can the transfer function stuff be connected to my other idea of working in relative
+%   coordinates?
+
+% For two stars $A$ and $B$ with positions $\vec{x}_A,\vec{x}_B$ and velocities
+% $\vec{v}_A,\vec{v}_B$ (in $\mathcal{G}$), define barycentric and difference coordinates
+% \begin{align}
+%     \mean{\vec{x}} &= \tfrac{1}{2}(\vec{x}_A + \vec{x}_B), &
+%     \mean{\vec{v}} &= \tfrac{1}{2}(\vec{v}_A + \vec{v}_B), \\
+%     \delta\vec{x}  &= \tfrac{1}{2}(\vec{x}_A - \vec{x}_B), &
+%     \delta\vec{v}  &= \tfrac{1}{2}(\vec{v}_A - \vec{v}_B).
+% \end{align}
+% We equip each pair with an orthonormal triad
+% \begin{align}
+%     \hat{e}_1 &= \frac{\mean{\vec{v}}}{\|\mean{\vec{v}}\|}, &
+%     \hat{n}   &= \frac{\mean{\vec{x}}}{\|\mean{\vec{x}}\|}, \\
+%     \hat{e}_2 &= \frac{\hat{n}\times\hat{e}_1}{\|\hat{n}\times\hat{e}_1\|}, &
+%     \hat{e}_3 &= \hat{e}_1\times\hat{e}_2,
+% \end{align}
+% so $\hat{e}_i\cdot\hat{e}_j=\delta_{ij}$ and $\mean{\vec{v}}\cdot\hat{e}_1=\|\mean{\vec{v}}\|$.
+% Project
+% \begin{equation}
+%     \delta x_i \equiv \delta\vec{x}\cdot\hat{e}_i,\qquad
+%     \delta v_i \equiv \delta\vec{v}\cdot\hat{e}_i.
+% \end{equation}
+% In this frame, clouds of $(\delta x_1,\delta x_2)$ or $(\delta x_1,\delta x_3)$
+% often elongate along $\hat{e}_1$ (direction of motion), and the slope of
+% $\delta v_i$ vs.\ $\delta x_j$ carries information about $T_{ij}$.
 
 %--------------------------------------------------------------------
 \section{TODO}
@@ -271,6 +382,34 @@ binary).
 \todo{How to solve the driven linear system, how the covariance depends on the forcing spectrum, how the natural frequencies of the shearing sheet dynamics determine which forcing frequencies couple efficiently.}
 
 \todo{Comoving star production assumption, initial conditions, etc. - path to predict observables.}
+
+\textbf{Analytic results}
+\begin{itemize}
+  \item Explicit expressions for $\mat{\Sigma}(t)$ in the shearing sheet
+  \item Dependence on forcing spectrum: how different PSDs (white, colored, periodic) affect the growth of position-position, velocity-velocity, and position-velocity covariances
+  \item Physical interpretation: the cross-covariance $\mat{\Sigma}_{\delta x, \delta v}$ encodes information about the tidal tensor
+\end{itemize}
+
+\textbf{Simulations: single-cohort}
+\begin{itemize}
+  \item Shearing sheet (disk orbits) with four forcing models:
+  \begin{enumerate}
+      \item White noise (baseline)
+      \item Ornstein--Uhlenbeck / colored noise (GMC-like)
+      \item Periodic forcing (bar-like)
+      \item PSD derived from ISM turbulence simulations
+  \end{enumerate}
+  \item Spherical potential (halo orbits) with the same four forcing models
+  \item Transform simulation outputs to binary-centric frame
+  \item Compare simulated $\mat{\Sigma}(t)$ to analytic predictions
+\end{itemize}
+
+\textbf{Simulations: population-level (post-processing)}
+\begin{itemize}
+  \item Assume a distribution of formation times $p(t_\mathrm{birth})$ (e.g., constant rate)
+  \item Compute population-averaged covariance: $\mat{\Sigma}_\mathrm{pop} = \int \mat{\Sigma}(t - t_\mathrm{birth}) \, p(t_\mathrm{birth}) \, \dd t_\mathrm{birth}$
+  \item Explore effect of separation/velocity thresholds applied in post-processing
+\end{itemize}
 
 %--------------------------------------------------------------------
 \section{Results: TODO}
@@ -284,6 +423,12 @@ binary).
 \section{Discussion}
 \label{sec:discussion}
 
+\begin{itemize}
+  \item Connection to linear response theory (Weinberg et al.)
+  \item What can be inferred about the tidal tensor $\mat{T}$ from observed covariances?
+  \item What can be inferred about the forcing environment (GMCs, bar, subhalos) from the shape of $\mat{\Sigma}(t)$?
+  \item Limitations and extensions: non-Gaussian tails, time-dependent tidal tensor, application to Gaia data
+\end{itemize}
 
 \subsection{Relation to linear response theory} \label{sec:linresp}
 
@@ -320,6 +465,8 @@ forcing frequency.
 \todo{Write this.}
 
 Ryan Rubenzahl
+
+Statement about how Claude was used.
 
 \end{acknowledgments}
 
