@@ -141,12 +141,12 @@ eccentricities and vertical excursions.
 The equations of motion for the relative separation in any time-dependent reference
 frame can be written as
 \begin{align}
-  \vec{\ddot{\delta}} &\approx -\mat{T} \cdot \vec{\delta}
-    - 2 \, \vec{\Omega} \times \vec{\gamma}  % coriolis
+  \vec{\ddot{\delta}} &\approx
+    \underbrace{-\mat{T} \cdot \vec{\delta}}_{\vec{a}_{\mathrm{tidal}}}
+    \underbrace{- 2 \, \vec{\Omega} \times \vec{\gamma}  % coriolis
     - \vec{\Omega} \times (\vec{\Omega} \times \vec{\delta})  % centrifugal
-    - \dot{\vec{\Omega}} \times \vec{\delta}  % euler
+    - \dot{\vec{\Omega}} \times \vec{\delta}}_{\vec{a}_{\mathrm{frame}}}  % euler
     \label{eq:eom-timedep}
-    \quad .
 \end{align}
 In the shearing sheet approximation, the rotation vector $\vec{\Omega}$ is constant,
 \begin{align}
@@ -217,80 +217,55 @@ where $\kappa$ is the epicyclic frequency and $\nu$ is the vertical frequency
 \citep[e.g.,][]{Binney:2008}.
 For the shearing sheet, the matrix $\mat{A}$ is not diagonalizable because it has a
 double zero (defective) eigenvalue, which corresponds to the secular growth (instead of
-oscillation) from the shear in the $x$--$y$ plane.
-
-\subsection{Binary-centric coordinates} \label{sec:binary-coords}
-
-\todo{be consistent about barycenter vs. center of mass}
-Generic orbits in the Galaxy are not circular, so the barycenter of a typical disrupted
-binary will follow an eccentric orbit with a time-varying tidal field.
-A natural generalization of the shearing sheet for arbitrary orbits is to work in frame
-defined by the instantaneous position and velocity of the barycenter.
-That is, we define an instantaneous coordinate system $(\hat{e}_1, \hat{e}_2,
-\hat{e}_3)$ using the barycentric velocity $\vec{v}_{\mathrm{com}}$ and the
-Galactocentric position $\vec{x}_{\mathrm{com}}$ such that
-\begin{align}
-  \hat{e}_2 &= \frac{\vec{v}_{\mathrm{com}}}{|\vec{v}_{\mathrm{com}}|}, \\
-  \hat{R}   &= \frac{\vec{x}_{\mathrm{com}}}{|\vec{x}_{\mathrm{com}}|}, \\
-  \hat{e}_3 &= \frac{\hat{R} \times \hat{e}_2}{|\hat{R} \times \hat{e}_2|}, \\
-  \hat{e}_1 &= \hat{e}_2 \times \hat{e}_3.
-\end{align}
-so $\hat{e}_2$ points along the direction of motion of the barycenter, $\hat{e}_3$ is
-perpendicular to both the velocity and the Galactocentric radius vector, and $\hat{e}_1$
-completes the right-handed system; We refer to this as the ``binary-centric'' frame.
-For a circular orbit in the disk midplane, these basis vectors are equivalent to the
-$(\hat{x}, \hat{y}, \hat{z})$ directions of the shearing sheet.
-
-This frame is defined purely from the binary's own kinematics, meaning it is applicable
-to any barycenter orbit without constructing a global coordinate system.
-In these coordinates, the shear acts primarily along $\hat{e}_2$, analogous to the
-shearing sheet case where the shear acts along the $y$-direction.
-Distributions of $(\delta_1, \delta_2)$ or $(\delta_1, \delta_3)$ (i.e., the relative
-separation projected into the binary-centric frame) for an ensemble of disrupted
-binaries are expected to elongate along $\hat{e}_2$ due to shear, and the correlation
-between $\gamma_i$ and $\delta_j$ encodes information about the tidal tensor $T_{ij}$
-projected onto this basis.
+oscillation) from the shear in the $x$--$y$ plane
 
 
 \subsection{Noise and time-dependent forcing} \label{sec:forcing}
 
+The equations of motion above for the shearing sheet describe the evolution of the
+relative separation of two stars in a static tidal field.
+For realistic Galactic environments, however, there are additional perturbations from
+passing stars, molecular clouds and structure in the interstellar medium, dark matter
+subhalos, the Galactic bar, and so on.
+To model these additional perturbations, we introduce a time-dependent forcing term
+into the equations of motion, so that Equation~\ref{eq:eom-timedep} becomes
+\begin{align}
+  \vec{\ddot{\delta}} &=
+    \vec{a}_{\mathrm{tidal}} + \vec{a}_{\mathrm{frame}} + \vec{f}(t) \quad ,
+\end{align}
 where $\vec{f}(t)$ represents the acceleration from anything not captured by the smooth,
 static potential $\Phi$.
-For example, $\vec{f}(t)$ could represent stochastic perturbations from passing stars,
-molecular clouds, dark matter substructure, or periodic forcing from the Galactic bar,
-or global secular changes to the potential.
 
-We write it in this form here to make explicit that this can be considered as a linear
-(stochastic) differential equation of the form $\dot{\vec{w}} = \mat{A} \, \vec{w} +
-\vec{\eta}(t)$, where $\vec{w}$ is the state vector, $\mat{A}$ is the drift matrix, and
-$\vec{\eta}(t)$ is a time-dependent forcing or stochastic process.
-%\todo{double check terminology here.}
-
-The forcing term $\vec{\eta}(t)$ must only enter in the velocity terms of
-the state vector, so the forcing vector is given by
+With the forcing term included, the first-order equation of motion
+(Equation~\ref{eq:linear-eom}) becomes
+\begin{equation}
+  \dot{\vec{w}} = \mat{A} \, \vec{w} + \vec{\eta}(t)
+\end{equation}
+where $\mat{A}$ is the same as before (Equation~\ref{eq:A}), and the 6-dimensional forcing vector acts only on the velocity components and is defined as
 \begin{align}
   \vec{\eta}(t) &=
     \transp{\begin{pmatrix}
       \mat{0} & \vec{f}(t)
-    \end{pmatrix}}
+    \end{pmatrix}} \quad .
 \end{align}
-where we assume that $\vec{f}(t)$ is a stochastic process with some known statistical
-properties that acts only on the velocities.
+We write it in this form here to make explicit that this can be considered as a linear
+(stochastic) differential equation where $\vec{w}$ is the state vector, $\mat{A}$ is the
+drift matrix, and $\vec{\eta}(t)$ is a time-dependent forcing or stochastic process.
 
 As introduced above, we imagine that the forcing term $\vec{f}(t)$ results from
 perturbations from, for example, passing stars, substructures, or periodic forcing from
-the Galactic bar or spiral arms.
-We assume that the forcing is a stationary random process that can be characterized by
-its cross-power spectral density matrix $\mat{S}_{\vec{f}}(\omega)$, defined as the
-Fourier transform of the correlation matrix
+large-scale Galactic structures.
+If the forcing is a stationary random process, it can be characterized by its
+cross-power spectral density matrix $\mat{S}_{\vec{f}}(\omega)$, defined as the Fourier
+transform of the correlation matrix
 \begin{equation}
   \mat{S}_{\vec{f}}(\omega) =
     \int_{-\infty}^{\infty} \mean{\vec{f}(t) \, \transp{\vec{f}}(t + \tau)}
       \, e^{-i \omega \tau} \, \dd\tau \quad .
 \end{equation}
 For isotropic forcing (e.g., stellar encounters from random directions), this reduces to
-a scalar power spectrum times the identity matrix --- white noise forcing is a special
-case of this.\todo{or is it equivalent?}
+a scalar power spectrum times the identity matrix (white noise forcing is a special case
+of this).\todo{or is it equivalent?}
 Anisotropic forcing, such as from a rotating bar, requires the full matrix form.
 For convenience, we also define
 \begin{equation}
@@ -300,18 +275,14 @@ For convenience, we also define
       \mat{0} & \mat{S}_{\vec{f}}(\omega)
     \end{pmatrix} \quad ,
 \end{equation}
-
-These eigenvalues determine the poles of the transfer function
-$\mat{H}(\omega) = (i\omega\mat{I} - \mat{A})^{-1}$: poles occur at
-$\omega = 0, \pm\kappa, \pm\nu$.
-Forcing at frequencies near these natural frequencies couples most efficiently to the
-system, a point we return to in \todo{ref}.
+We are interested in the response of the system (i.e., the evolution of the relative
+separation and velocity) to this forcing.
 
 With this setup, the power spectrum of the response in the state vector $\vec{w}$ can be
-written in terms of the transfer function $\mat{H}(\omega)$ of the system as
+written in terms of the transfer function $\mat{H}(\omega)$ as
 \begin{equation}
   \mat{S}_{\vec{w}}(\omega) =
-    \mat{H}(\omega) \, \mat{S}_{\vec{\eta}} \, \mat{H}^\dagger(\omega),
+    \mat{H}(\omega) \, \mat{S}_{\vec{\eta}} \, \mat{H}^\dagger(\omega) \quad ,
 \end{equation}
 where the transfer function is given by
 \begin{equation}
@@ -322,11 +293,12 @@ and determines how each frequency component of the input forcing maps to the out
 state (i.e., the evolution of the position and velocity differences of the disrupted
 binary).
 
-\begin{itemize}
-    \item Tidal dynamics in the shearing sheet (disk) and spherical potential (halo)
-    \item Binary-centric coordinate frame: barycentric and difference coordinates, orthonormal triad aligned with direction of motion
-    \item Forcing as a stationary random process characterized by its cross-power spectral density matrix $\mat{S}_{\vec{f}}(\omega)$
-\end{itemize}
+These eigenvalues determine the poles of the transfer function
+$\mat{H}(\omega) = (i\omega\mat{I} - \mat{A})^{-1}$: poles occur at
+$\omega = 0, \pm\kappa, \pm\nu$.
+Forcing at frequencies near these natural frequencies couples most efficiently to the
+system, a point we return to in \todo{ref}.
+
 
 \textbf{Transfer function formalism}
 \begin{itemize}
@@ -374,6 +346,43 @@ New scope:
 % In this frame, clouds of $(\delta x_1,\delta x_2)$ or $(\delta x_1,\delta x_3)$
 % often elongate along $\hat{e}_1$ (direction of motion), and the slope of
 % $\delta v_i$ vs.\ $\delta x_j$ carries information about $T_{ij}$.
+
+
+\subsection{Binary-centric coordinates} \label{sec:binary-coords}
+
+\todo{be consistent about barycenter vs. center of mass}
+\todo{Maybe move this down below the noise and forcing section, to introduce how we actually analyze the results of simulations?}
+Generic orbits in the Galaxy are not circular, so the barycenter of a typical disrupted
+binary will follow an eccentric orbit with a time-varying tidal field.
+A natural generalization of the shearing sheet for arbitrary orbits is to work in frame
+defined by the instantaneous position and velocity of the barycenter.
+That is, we define an instantaneous coordinate system $(\hat{e}_1, \hat{e}_2,
+\hat{e}_3)$ using the barycentric velocity $\vec{v}_{\mathrm{com}}$ and the
+Galactocentric position $\vec{x}_{\mathrm{com}}$ such that
+\begin{align}
+  \hat{e}_2 &= \frac{\vec{v}_{\mathrm{com}}}{|\vec{v}_{\mathrm{com}}|}, \\
+  \hat{R}   &= \frac{\vec{x}_{\mathrm{com}}}{|\vec{x}_{\mathrm{com}}|}, \\
+  \hat{e}_3 &= \frac{\hat{R} \times \hat{e}_2}{|\hat{R} \times \hat{e}_2|}, \\
+  \hat{e}_1 &= \hat{e}_2 \times \hat{e}_3.
+\end{align}
+so $\hat{e}_2$ points along the direction of motion of the barycenter, $\hat{e}_3$ is
+perpendicular to both the velocity and the Galactocentric radius vector, and $\hat{e}_1$
+completes the right-handed system; We refer to this as the ``binary-centric'' frame.
+For a circular orbit in the disk midplane, these basis vectors are equivalent to the
+$(\hat{x}, \hat{y}, \hat{z})$ directions of the shearing sheet.
+
+This frame is defined purely from the binary's own kinematics, meaning it is applicable
+to any barycenter orbit without constructing a global coordinate system.
+In these coordinates, the shear acts primarily along $\hat{e}_2$, analogous to the
+shearing sheet case where the shear acts along the $y$-direction.
+Distributions of $(\delta_1, \delta_2)$ or $(\delta_1, \delta_3)$ (i.e., the relative
+separation projected into the binary-centric frame) for an ensemble of disrupted
+binaries are expected to elongate along $\hat{e}_2$ due to shear, and the correlation
+between $\gamma_i$ and $\delta_j$ encodes information about the tidal tensor $T_{ij}$
+projected onto this basis.
+
+\todo{Should we write out the equations of motion in this frame? The time-dependent tidal field means that A is time-dependent, so we can't use the transfer function formalism directly. But we can still simulate ensembles of orbits in this frame and compute covariances. Should we go any further with this? If we assume the time dependence of T(t) is sinusoidal, does that help?}
+
 
 %--------------------------------------------------------------------
 \section{TODO}
