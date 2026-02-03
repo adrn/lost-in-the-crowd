@@ -870,7 +870,7 @@ e^{\mat{A} \, t}$ explicitly.
       \frac{2\Omega}{\kappa^2}\left(1 - \cos(\kappa t)\right) \\
     \dots &
       \frac{2\Omega}{\kappa^2}\left(\cos(\kappa t) - 1\right) &
-      \left(1 - \frac{4\Omega^2}{\kappa^2}\right)t
+      \left(1 - \frac{4\Omega^2}{\kappa^2}\right) \, t
         + \frac{4\Omega^2}{\kappa^3}\sin(\kappa t) \\
     \dots &
       \cos(\kappa t) &
@@ -881,36 +881,46 @@ e^{\mat{A} \, t}$ explicitly.
   \end{pmatrix}
 \end{equation}
 
-\subsection{Asymptotic behavior}
+Therefore,
+\begin{align}
+  \Sigma_{\delta_x \delta_x}(t)
+    &= S_0 \int_0^t \dd u \,
+      \left[
+        \left( \frac{1}{\kappa}\sin(\kappa \, u) \right)^2 +
+        \left( \frac{2\Omega}{\kappa^2}\left(1 - \cos(\kappa \, u)\right) \right)^2
+      \right] \\
+    &= S_0 \int_0^t \dd u \,
+      \left[
+        \frac{1}{\kappa^2}\sin^2(\kappa \, u) +
+        \frac{4\Omega^2}{\kappa^4} \,
+        \left(1 - 2\cos(\kappa \, u) + \cos^2(\kappa \, u)\right)
+      \right] \\
+    &\propto \frac{S_0}{2\kappa^2} \,
+      \left(1 + \frac{12\,\Omega^2}{\kappa^2}\right) \, t \qquad t \gg \kappa^{-1}
+\end{align}
+and
+\begin{align}
+  \Sigma_{\delta_y \delta_y}(t)
+    &= S_0 \int_0^t \dd u \,
+      \left[
+        \left( \frac{2\Omega}{\kappa^2}\left(\cos(\kappa \, u) - 1\right) \right)^2 +
+        \left(
+          \left(1 - \frac{4\Omega^2}{\kappa^2}\right) \, u
+          + \frac{4\Omega^2}{\kappa^3}\sin(\kappa \, u)
+        \right)^2
+      \right] \\
+    &\propto S_0 \,
+      \left[
+        \frac{1}{3}\left(1 - \frac{4\,\Omega^2}{\kappa^2}\right)^2 \, t^3 +
+        \frac{2\,\Omega^2}{\kappa^4} \left( 3 + \frac{4\Omega^2}{\kappa^2} \right) \, t
+      \right]
+\end{align}
 
-For $t \gg 1/\kappa$, the oscillatory terms average out or remain bounded, while terms
-proportional to powers of $t$ dominate.
-From Equations~\ref{eq:phi14} and \ref{eq:phi24}, we see that:
-\begin{itemize}
-  \item $K_{14}(t) \sim \kappa t / \Omega = \sqrt{2} \, t$ at late times
-  \item $K_{24}(t) \sim (1 - \sqrt{2}) \, t$ at late times
-  \item $K_{13}(t)$ and $K_{23}(t)$ remain bounded (oscillatory)
-\end{itemize}
+TODO: cross-term, and position-velocity cross terms
 
-Therefore, from Equation~\ref{eq:sigma-dydy}:
-\begin{equation}
-  \Sigma_{\delta_y \delta_y}(t) \approx S_0 \int_0^t K_{24}^2(u) \, \dd u
-    \sim S_0 (1 - \sqrt{2})^2 \frac{t^3}{3} \quad ,
-\end{equation}
-giving $\Sigma_{\delta_y \delta_y} \propto t^3$ at late times.
-
-From Equation~\ref{eq:sigma-dxdx}:
-\begin{equation}
-  \Sigma_{\delta_x \delta_x}(t) \approx S_0 \int_0^t K_{14}^2(u) \, \dd u
-    \sim S_0 \cdot 2 \cdot \frac{t^3}{3} \quad ,
-\end{equation}
-so $\Sigma_{\delta_x \delta_x} \propto t^3$ as well, though the coefficient differs.
-
+In the absence of noise,
 The physical interpretation is that velocity noise ($\gamma_x$, $\gamma_y$) converts to
 position displacement ($\delta_x$, $\delta_y$) through the shear.
-The linear-in-$t$ terms in $K_{14}$ and $K_{24}$ arise from the defective (Jordan
-block) structure of the double-zero eigenvalue, which represents the shear mode.
-Squaring and integrating yields the $t^3$ growth.
 
 
 \bibliography{refs}{}
