@@ -1,0 +1,10 @@
+$pdf_mode = 1;  # Use pdflatex
+$bibtex_use = 2;  # Run bibtex when needed, delete .bbl on clean
+
+# Only build main.tex by default
+@default_files = ('main.tex');
+
+# Add paths for custom packages
+ensure_path('TEXINPUTS', '../preamble//');
+ensure_path('TEXINPUTS', '../AASTeX7//');
+ensure_path('BSTINPUTS', '../AASTeX7//');
