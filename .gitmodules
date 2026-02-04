@@ -1,9 +1,9 @@
 [submodule "paper/preamble"]
-	path = text/paper1/preamble
+	path = text/preamble
 	url = git@github.com:adrn/preamble.git
 [submodule ".github/instructions"]
 	path = .github/instructions
 	url = git@github.com:adrn/instructions.git
 [submodule "paper/AASTeX7"]
-	path = text/paper1/AASTeX7
+	path = text/AASTeX7
 	url = git@github.com:AASJournals/AASTeX7.git
