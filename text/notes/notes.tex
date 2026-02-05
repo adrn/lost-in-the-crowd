@@ -393,7 +393,188 @@ It actually is more straightforward to compute the covariance matrix directly fr
 Equation~\ref{eq:covariance-matrix-time} rather than using the frequency-domain
 approach.
 
-\todo{Copy over the appendix from the paper draft.}
+For a linear stochastic differential equation of the form
+\begin{equation}
+  \dot{\vec{w}} = \mat{A} \, \vec{w} + \vec{\eta}(t) \quad ,
+\end{equation}
+where $\vec{\eta}(t)$ is a zero-mean white noise process with covariance
+\begin{equation}
+  \mean{\vec{\eta}(t) \, \transp{\vec{\eta}}(t')} = \mat{Q} \, \delta(t - t') \quad ,
+\end{equation}
+the solution with initial condition $\vec{w}(0) = \vec{0}$ is
+\begin{equation}
+  \vec{w}(t) = \int_0^t e^{\mat{A}(t-s)} \vec{\eta}(s) \, \dd s \quad .
+\end{equation}
+The covariance matrix $\mat{\Sigma}(t) = \mean{\vec{w}(t) \, \transp{\vec{w}}(t)}$ is
+then (following Equation~\ref{eq:TODO})
+\begin{align}
+  \mat{\Sigma}(t)
+  % &= \mean{
+  %     \int_0^t \dd s \, e^{\mat{A}(t-s)} \vec{\eta}(s) \,
+  %     \int_0^t \dd s' \, \transp{\vec{\eta}}(s') \, e^{\transp{\mat{A}}(t-s')}} \\
+  % &= \int_0^t \int_0^t \dd s \, \dd s' \,
+  %   e^{\mat{A}(t-s)} \, \mean{\vec{\eta}(s) \, \transp{\vec{\eta}}(s')} \,
+  %   e^{\transp{\mat{A}}(t-s')} \\
+  &= \int_0^t \int_0^t \dd s \, \dd s' \,
+    e^{\mat{A}(t-s)} \,
+    \mat{Q} \, \delta(s - s') \,
+    e^{\transp{\mat{A}}(t-s')} \\
+  &= \int_0^t \dd s \, e^{\mat{A}(t-s)} \, \mat{Q} \, e^{\transp{\mat{A}}(t-s)}
+    \label{eq:lyapunov-integral} \\
+  &= \int_0^t \dd u \, e^{\mat{A} u} \, \mat{Q} \, e^{\transp{\mat{A}} u}
+    \quad . \label{eq:lyapunov-integral-u}
+\end{align}
+where between the last two lines, we perform a change of variables $u = t - s$.
+This is the Lyapunov equation or integral for the time-dependent covariance of a
+stochastically-forced linear system.
+
+For the in-plane dynamics, the state vector is $\vec{w} = \transp{(\delta_x, \delta_y,
+\gamma_x, \gamma_y)}$  and the white noise covariance matrix is
+\begin{equation}
+  \mat{Q} = S_0 \begin{pmatrix}
+    \mat{0} & \mat{0} \\
+    \mat{0} & \mat{I}
+  \end{pmatrix} \quad ,
+\end{equation}
+reflecting that the white noise forcing acts only on the velocity components ($\gamma_x,
+\gamma_y$).
+The $(i,j)$ element of the covariance matrix is
+\begin{align}
+  \Sigma_{ij}(t) &= \int_0^t \dd u \, \left[ e^{\mat{A} u} \, \mat{Q} \,
+    e^{\transp{\mat{A}} u} \right]_{ij} \\
+  &= \int_0^t \dd u \,
+  K_{ik}(u) \, Q_{kl} \, K_{jl}(u)  \quad ,
+\end{align}
+where we define
+\begin{equation}
+  K_{ik}(u) \equiv [e^{\mat{A} u}]_{ik} \label{eq:Kik}
+\end{equation}
+as the $(i,k)$ element of the matrix exponential and we have adopted the summation
+convention.
+Since $\mat{Q}$ is nonzero only for $k, l \in \{3,4\}$ (i.e., the velocity indices),
+this simplifies to
+\begin{equation}
+  \Sigma_{ij}(t) =
+    S_0 \int_0^t \dd u \,
+      \left[ K_{i3}(u) \, K_{j3}(u) +
+      K_{i4}(u) \, K_{j4}(u) \right] \quad . \label{eq:sigma-ij-general}
+\end{equation}
+
+We are interested in the difference of the behavior of the relative position components
+$\delta_x$ and $\delta_y$, so we focus on the $\Sigma_{11} = \Sigma_{\delta_x\delta_x}$,
+$\Sigma_{22} = \Sigma_{\delta_y\delta_y}$, and $\Sigma_{12} = \Sigma_{\delta_x\delta_y}$
+components.
+These expressions are given by
+\begin{align}
+  \Sigma_{\delta_x \delta_x}(t) &=
+    S_0 \int_0^t \dd u \,
+      \left[ K_{13}^2(u) + K_{14}^2(u) \right] \label{eq:sigma-dxdx} \\
+  \Sigma_{\delta_y \delta_y}(t) &=
+    S_0 \int_0^t \dd u \,
+      \left[ K_{23}^2(u) + K_{24}^2(u) \right] \label{eq:sigma-dydy} \\
+  \Sigma_{\delta_x \delta_y}(t) &=
+    S_0 \int_0^t \dd u \,
+      \left[ K_{13}(u) \, K_{23}(u) + K_{14}(u) \, K_{24}(u) \right]
+      \quad . \label{eq:sigma-dxdy}
+\end{align}
+Physically, the $K$ terms resulting from the matrix exponential in Equation~\ref{eq:Kik}
+can be interpreted as encapsulating the response to impulsive velocity kicks.
+% TODO: audit above - mention Green's functions?
+That is, $K_{ij}(u)$ is the response of the $i$th component of $\vec{w}$ to an impulse
+in the $j$th component at time $u$ earlier, so a term like $K_{13}(u)$ is the response
+of the position $\delta_x$ to an impulse in the velocity $\gamma_x$ at time $u$ earlier.
+Looking at Equations~\ref{eq:sigma-dxdx}--\ref{eq:sigma-dydy}, the variances
+$\Sigma_{\delta_x \delta_x}$ and $\Sigma_{\delta_y \delta_y}$ both include contributions
+from kicks in both velocity components, reflecting the fact that the shear and Coriolis
+forces couple the $x$ and $y$ motions.
+
+Using the shearing sheet drift matrix $\mat{A}_{xy}$ from
+Equation~\ref{eq:Axy-shearing}, we can compute the matrix exponential $\mat{K} =
+e^{\mat{A} \, t}$ explicitly.
+% Skipping the details of the derivation, which involve solving each column of the ODE
+% $\dot{\mat{K}} = \mat{A} \mat{K}$ separately...
+% Each column of $\mat{K}$ evolves independently. Column j of $\mat{K}$ is the solution
+% to $\dot{\vec{w}} = \mat{A} \vec{w}$ with initial condition $\vec{w}(0) = \vec{e}_j$.
+% \begin{align}
+%   \dot{\delta}_x &= \gamma_x \\
+%   \dot{\delta}_y &= \gamma_y \\
+%   \dot{\gamma}_x &= (4\Omega^2 - \kappa^2) \, \delta_x + 2\Omega \, \gamma_y \\
+%   \dot{\gamma}_y &= -2\Omega \, \gamma_x
+% \end{align}
+% Solution for (0, 0, 1, 0) is:
+% \begin{align}
+%   \delta_x(t) &= \frac{1}{\kappa}\sin(\kappa t) \\
+%   \delta_y(t) &= \frac{2\Omega}{\kappa^2}\left(\cos(\kappa t) - 1\right) \\
+%   \gamma_x(t) &= \cos(\kappa t) \\
+%   \gamma_y(t) &= -\frac{2\Omega}{\kappa}\sin(\kappa t)
+% \end{align}
+% Solution for (0, 0, 0, 1) is:
+% \begin{align}
+%   \delta_x(t) &= \frac{2\Omega}{\kappa^2}\left(1 - \cos(\kappa t)\right) \\
+%   \delta_y(t) &= \left(1 - \frac{4\Omega^2}{\kappa^2}\right)t + \frac{4\Omega^2}{\kappa^3}\sin(\kappa t) \\
+%   \gamma_x(t) &= \frac{2\Omega}{\kappa}\sin(\kappa t) \\
+%   \gamma_y(t) &= 1 - \frac{4\Omega^2}{\kappa^2}\left(1 - \cos(\kappa t)\right)
+% \end{align}
+
+\begin{equation}
+\mat{K}(t) =
+  \begin{pmatrix}
+    \dots &
+      \frac{1}{\kappa}\sin(\kappa t) &
+      \frac{2\Omega}{\kappa^2}\left(1 - \cos(\kappa t)\right) \\
+    \dots &
+      \frac{2\Omega}{\kappa^2}\left(\cos(\kappa t) - 1\right) &
+      \left(1 - \frac{4\Omega^2}{\kappa^2}\right) \, t
+        + \frac{4\Omega^2}{\kappa^3}\sin(\kappa t) \\
+    \dots &
+      \cos(\kappa t) &
+      \frac{2\Omega}{\kappa}\sin(\kappa t) \\
+    \dots &
+      -\frac{2\Omega}{\kappa}\sin(\kappa t) &
+      1 - \frac{4\Omega^2}{\kappa^2}\left(1 - \cos(\kappa t)\right)
+  \end{pmatrix}
+\end{equation}
+
+Therefore,
+\begin{align}
+  \Sigma_{\delta_x \delta_x}(t)
+    &= S_0 \int_0^t \dd u \,
+      \left[
+        \left( \frac{1}{\kappa}\sin(\kappa \, u) \right)^2 +
+        \left( \frac{2\Omega}{\kappa^2}\left(1 - \cos(\kappa \, u)\right) \right)^2
+      \right] \\
+    &= S_0 \int_0^t \dd u \,
+      \left[
+        \frac{1}{\kappa^2}\sin^2(\kappa \, u) +
+        \frac{4\Omega^2}{\kappa^4} \,
+        \left(1 - 2\cos(\kappa \, u) + \cos^2(\kappa \, u)\right)
+      \right] \\
+    &\propto \frac{S_0}{2\kappa^2} \,
+      \left(1 + \frac{12\,\Omega^2}{\kappa^2}\right) \, t \qquad t \gg \kappa^{-1}
+\end{align}
+and
+\begin{align}
+  \Sigma_{\delta_y \delta_y}(t)
+    &= S_0 \int_0^t \dd u \,
+      \left[
+        \left( \frac{2\Omega}{\kappa^2}\left(\cos(\kappa \, u) - 1\right) \right)^2 +
+        \left(
+          \left(1 - \frac{4\Omega^2}{\kappa^2}\right) \, u
+          + \frac{4\Omega^2}{\kappa^3}\sin(\kappa \, u)
+        \right)^2
+      \right] \\
+    &\propto S_0 \,
+      \left[
+        \frac{1}{3}\left(1 - \frac{4\,\Omega^2}{\kappa^2}\right)^2 \, t^3 +
+        \frac{2\,\Omega^2}{\kappa^4} \left( 3 + \frac{4\Omega^2}{\kappa^2} \right) \, t
+      \right]
+\end{align}
+
+TODO: cross-term, and position-velocity cross terms
+
+In the absence of noise,
+The physical interpretation is that velocity noise ($\gamma_x$, $\gamma_y$) converts to
+position displacement ($\delta_x$, $\delta_y$) through the shear.
 
 
 \section{Computing realistic forcing power spectra}
