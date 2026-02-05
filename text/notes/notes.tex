@@ -107,7 +107,7 @@ because the forcing averages out.
   &= \int_0^t \int_0^t \dd s \, \dd s' \, e^{\mat{A}(t-s)} \,
     \mean{\vec{\eta}(s) \, \vec{\eta}^\top(s')} \, e^{\transp{\mat{A}}(t-s')}  \\
   &= \int_0^t \int_0^t \dd s \, \dd s' \,
-    e^{\mat{A}(t-s)} \, \mat{R}_{\vec{\eta}}(s - s') \, e^{\transp{\mat{A}}(t-s')} \quad ,
+    e^{\mat{A}(t-s)} \, \mat{R}_{\vec{\eta}}(s - s') \, e^{\transp{\mat{A}}(t-s')} \quad , \label{eq:covariance-matrix-time}
 \end{align}
 where the stationarity of the forcing allows us to write $\mean{\vec{\eta}(s) \,
 \vec{\eta}^\top(s')} = \mat{R}_{\vec{\eta}}(s - s')$.
@@ -118,16 +118,16 @@ In classical SDE theory, the drift matrix $\mat{A}$ is often considered to be st
 (i.e., all eigenvalues have negative real parts), which ensures that the system
 reaches a steady state, and the covariance matrix converges to a constant value at late
 times (see the Lyapunov equation, Kalman filtering).
-In Galactic dynamics applications considering single orbits, however, the drift matrix
-generally has eigenvalues with zero real parts (purely imaginary for oscillatory modes,
-or zero for shearing/free modes), reflecting the Hamiltonian nature of the unperturbed
-dynamics.
+In Galactic dynamics applications, at least when considering the behavior of individual
+orbits, the drift matrix generally has eigenvalues with no real parts (purely imaginary
+for oscillatory modes, or zero for shearing/free modes), reflecting the Hamiltonian
+nature of the unperturbed dynamics.
 So, typically no steady-state covariance exists: $\mat{\Sigma}(t)$ grows without bound,
 typically as $t$ (diffusive) or faster ($t^3$ for shear-amplified modes, as shown
 below).
 
 However, effective damping and a quasi-steady state can emerge when solving for the
-steady-state of a distribution of orbits.
+steady state of a distribution of orbits.
 This comes from collisionless relaxation via phase mixing (analogous to Landau damping
 in the plasma physics literature).
 When tracking the response of a distribution function rather than individual orbits, the
@@ -141,81 +141,95 @@ to describe the evolution of the full phase-space distribution.
 
 \subsection{Types of forcing}
 
-\todo{Audit this text}
 The statistical properties of the forcing $\vec{f}(t)$ depend on the physical source of
-perturbations:
-\begin{description}
-  \item[White noise:] $\mat{R}_{\vec{f}}(\tau) = \mat{D} \, \delta(\tau)$, where
-    $\mat{D}$ is the diffusion tensor. This applies when the correlation time of
-    perturbations is much shorter than dynamical timescales.
-  \item[Colored (Ornstein--Uhlenbeck) noise:]
-    $\mat{R}_{\vec{f}}(\tau) = \mat{D} \, e^{-|\tau|/\tau_c}$, with correlation time
-    $\tau_c$. This is appropriate when perturbers have a characteristic interaction
-    timescale (e.g., giant molecular cloud encounters).
-  \item[Shot noise:] For discrete encounters at random times, the forcing is a sum of
-    impulses. In the high encounter-rate limit, this recovers white noise; at low rates,
-    the discreteness matters.
-  \item[Periodic + stochastic:] $\vec{f}(t) = \vec{f}_0 \cos(\omega_p t) + \vec{\xi}(t)$
-    for coherent perturbations (bar, spiral arms) superposed with noise.
-\end{description}
-For isotropic forcing, $\mat{D} = D_0 \, \mat{I}$; anisotropic environments (e.g., disk
-kinematics) require the full tensor.
+perturbations.
+In realistic Galactic environments, the forcing may arise from a combination of
+sources, like passing stars, molecular clouds or ISM turbulence, dark matter subhalos,
+spiral arms, the bar, and the overall time-dependent potential of the Galaxy.
 
-For stellar encounters, the diffusion coefficient can be estimated from two-body
-relaxation theory as $S_0 \sim G^2 m_\star^2 n_\star \ln\Lambda / \sigma_\star$, where
-$n_\star$ is the number density of perturbers, $m_\star$ their typical mass,
-$\sigma_\star$ their velocity dispersion, and $\ln\Lambda$ the Coulomb logarithm.
-
-\section{Linear response theory}
-
-We can rewrite this expression in the frequency domain by substituting the Fourier
-representation of the autocorrelation matrix $\mat{R}_{\vec{\eta}}$, i.e., the
-cross-power spectral density matrix $\mat{S}_{\vec{\eta}}(\omega)$
-(Equation~\ref{eq:cross-psd}):
-\begin{align}
-  \mat{\Sigma}(t) &=
-    \int_0^t \int_0^t \dd s \, \dd s' \,
-      e^{\mat{A}(t-s)} \,
-      \left[ \int_{-\infty}^{\infty} \frac{\dd\omega}{2\pi} \,
-        \mat{S}_{\vec{\eta}}(\omega) \, e^{i\omega(s-s')}
-      \right]  \,
-      e^{\transp{\mat{A}}(t-s')} \\
-    &= \int_{-\infty}^{\infty} \frac{\dd\omega}{2\pi} \,
-      \left[ \int_0^t \dd s \, e^{\mat{A}(t-s)} e^{i\omega s} \right] \,
-      \mat{S}_{\vec{\eta}}(\omega) \,
-      \left[ \int_0^t \dd s' \, e^{-i\omega s'} e^{\transp{\mat{A}}(t-s')} \right] \\
-    &= \int_{-\infty}^{\infty} \frac{\dd\omega}{2\pi} \,
-      \left[
-        e^{\mat{A}\,t} \int_0^t \dd s \, e^{(i\omega\,\mat{I} - \mat{A})\,s}
-      \right] \,
-      \mat{S}_{\vec{\eta}}(\omega) \,
-      \left[
-        e^{\transp{\mat{A}}\,t} \int_0^t \dd s' \, e^{(-i\omega\,\mat{I} - \transp{\mat{A}})\,s'}
-      \right]
-\end{align}
-
-As introduced above, we imagine that the forcing term $\vec{f}(t)$ results from
-perturbations from, for example, passing stars, substructures, or periodic forcing from
-large-scale Galactic structures.
 If the forcing is a stationary random process, it can be characterized by its
 autocorrelation matrix
 \begin{equation}
   \mat{R}_{\vec{f}}(\tau) \equiv \mean{\vec{f}(t)\,\transp{\vec{f}}(t+\tau)} \quad ,
 \end{equation}
-which depends only on the lag $\tau$ for a stationary process. \todo{cite relevant
+which depends only on the lag $\tau$. \todo{cite relevant
 Wiener, Khinchin, Kolmogorov?}
-The cross-power spectral density matrix $\mat{S}_{\vec{f}}(\omega)$ is defined as the
-Fourier transform of the autocorrelation,
+Each of the noise sources above has different statistical properties, leading to
+different forms for the autocorrelation matrix $\mat{R}_{\vec{f}}(\tau)$.
+
+For example, white noise forcing has
+\begin{equation}
+  \mat{R}_{\vec{f}}(\tau) = \mat{D} \, \delta(\tau) \quad ,
+\end{equation}
+where $\mat{D}$ is the diffusion tensor.
+If the forcing is isotropic, then $\mat{D} = D_0 \, \mat{I}$, where $D_0$ is a scalar
+diffusion coefficient with units of $[\mathrm{acceleration}]^2 \times [\mathrm{time}]$.
+In either case, the power spectrum is constant across all frequencies:
+\begin{equation}
+  \mat{S}_{\vec{f}}(\omega) = \mat{D}
+\end{equation}
+where
 \begin{equation}
   \mat{S}_{\vec{f}}(\omega) =
     \int_{-\infty}^{\infty} \dd\tau \, \mat{R}_{\vec{f}}(\tau)
       \, e^{-i \omega \tau} \quad .  \label{eq:cross-psd}
 \end{equation}
-For isotropic forcing (e.g., stellar encounters from random directions), this reduces to
-a scalar power spectrum times the identity matrix (white noise forcing is a special case
-of this where $R(\tau) \propto \delta(\tau)$ and $S(\omega) = \mathrm{const.}$).
-Anisotropic forcing, such as from a rotating bar, requires the full matrix form.
-For convenience, we also define
+
+If the forcing has a finite correlation time, then the autocorrelation matrix will have
+some characteristic decay timescale.
+This can arise when the perturbers have a characteristic interaction timescale, such as
+the crossing time of a giant molecular cloud or dark matter subhalo of a given mass.
+In this case,
+\begin{equation}
+  \mat{R}_{\vec{f}}(\tau) = \mat{D} \, e^{-|\tau|/\tau_c} \quad ,
+\end{equation}
+where $\tau_c$ is the correlation time of the forcing.
+The corresponding power spectrum is then a Lorentzian,
+\begin{equation}
+  \mat{S}_{\vec{f}}(\omega) =
+    \mat{D} \, \frac{2 \, \tau_c}{1 + (\omega \, \tau_c)^2} \quad ,
+\end{equation}
+which is close to flat (white) for $\omega \ll 1/\tau_c$ and falls off as $1/\omega^2$
+for $\omega \gg 1/\tau_c$ (like red noise).
+
+Periodic forcing can arise from coherent perturbations from large-scale Galactic
+structures like the bar or spiral arms.
+This can be modeled as
+\begin{equation}
+  \vec{f}(t) = \vec{f}_0 \cos(\Omega_p \, t) \quad ,
+\end{equation}
+where $\Omega_p$ is the pattern speed of the perturbation.
+The corresponding autocorrelation matrix is
+\begin{equation}
+  \mat{R}_{\vec{f}}(\tau) =
+    \frac{1}{2} \, \transp{\vec{f}_0} \, \vec{f}_0 \,
+    \cos(\Omega_p \, \tau) \quad ,
+\end{equation}
+and the power spectrum has delta-function peaks at the driving frequency,
+\begin{equation}
+  \mat{S}_{\vec{f}}(\omega) =
+    \frac{\pi}{2} \, \transp{\vec{f}_0} \, \vec{f}_0 \,
+    \left[ \delta(\omega - \Omega_p) + \delta(\omega + \Omega_p) \right] \quad .
+\end{equation}
+
+
+\section{Linear response theory}
+
+Linear response theory describes how a system responds to perturbations by relating the
+output (the state $\vec{w}$) to the input (the forcing $\vec{\eta}$) through a linear
+transfer function.
+This framework is powerful because it allows us to characterize the response entirely in
+the frequency domain, where the effect of forcing at each frequency can be studied
+independently.
+
+As introduced above, we imagine that the forcing $\vec{f}(t)$ results from perturbations
+from, for example, passing stars, substructures, or periodic forcing from large-scale
+Galactic structures.
+We also assume that the forcing $\vec{f}(t)$ acts only on the velocity components of the
+state vector $\vec{w}$, and the 6-dimensional forcing vector (with zeros in the position
+components) is defined as $\vec{\eta}(t)$.
+For convenience, we also define the cross-power spectral density matrix of the full
+6-dimensional forcing vector $\vec{\eta}(t)$ as
 \begin{align}
   \mat{S}_{\vec{\eta}}(\omega) &=
     \begin{pmatrix}
@@ -225,11 +239,10 @@ For convenience, we also define
   \mat{R}_{\vec{\eta}}(\tau) &= \mean{\vec{\eta}(t)\,\transp{\vec{\eta}}(t+\tau)}
     \quad .
 \end{align}
-We are interested in the response of the system (i.e., the evolution of the relative
-separation and velocity) to this forcing.
+We are interested in the response of the system to the stochastic forcing.
 
-With this setup, the power spectrum of the response in the state vector $\vec{w}$ can be
-written in terms of the transfer function $\mat{H}(\omega)$ as
+The power spectrum of the response in the state vector $\vec{w}$ can then be written in
+terms of the transfer function $\mat{H}(\omega)$ as
 \begin{equation}
   \mat{S}_{\vec{w}}(\omega) =
     \mat{H}(\omega) \, \mat{S}_{\vec{\eta}} \, \mat{H}^\dagger(\omega) \quad ,
@@ -239,42 +252,27 @@ where the transfer function is given by
   \mat{H}(\omega) =
     (i\,\omega \, \mat{I} - \mat{A})^{-1}
 \end{equation}
-and determines how each frequency component of the input forcing maps to the output
-state (i.e., the evolution of the position and velocity differences of the disrupted
-binary).
-
+and determines how each frequency component of the forcing maps to the output state.
 The eigenvalues of $\mat{A}$ determine the poles of the transfer function
-$\mat{H}(\omega)$, which we know from Section~\ref{sec:shearing-sheet} occur at $\omega
-= 0, \pm\kappa, \pm\nu$.
-Forcing at frequencies near these natural frequencies (i.e., resonant forcing) couples
-efficiently to the system \citep[e.g.,][]{Yavetz:2025}.
+$\mat{H}(\omega)$; Forcing at frequencies near these natural frequencies (i.e., resonant
+forcing) couples efficiently to the system and produces large responses.
 
-While the power spectrum $\mat{S}_{\vec{w}}(\omega)$ characterizes the frequency-domain
-response and is useful for intuition-building,
-
-
-If the forcing $\vec{\eta}(t)$ is a zero-mean process,\footnote{The forcing in
-realistic Galactic environments is not strictly isotropic because the velocity
-dispersion of disk stars and material is anisotropic. This can lead to both anisotropic
-covariance (different diffusion rates in different directions) and, in principle, a
-non-zero mean forcing that would add a systematic drift to $\mean{\vec{w}(t)}$.
-Fortunately, the covariance matrix $\mat{\Sigma}_{\vec{w}}(t)$ depends only on the
-zero-mean fluctuations of the forcing.}
-then the mean state evolves deterministically as $\mean{\vec{w}(t)} = e^{\mat{A} t} \,
-\vec{w}_0$ (i.e. the same as Equation~\ref{eq:linear-solution}, because the forcing
-averages out), so the covariance matrix is given by
+The power spectrum of the state $\mat{S}_{\vec{w}}(\omega)$ characterizes the
+frequency-domain response and is useful for intuition-building, but in many applications
+in Galactic dynamics, there is no steady-state response because there is no damping.
+Another way to characterize the response is via the covariance matrix
+$\mat{\Sigma}_{\vec{w}}(t)$ (see Equation~\ref{eq:covariance-matrix-time}), which
+describes how orbits that start with the same initial conditions $\vec{w}_0$ spread out
+in phase space because of the stochastic forcing.
+Picking up where we left off with Equation~\ref{eq:covariance-matrix-time}, this
+covariance matrix is given by
 \begin{align}
   \mat{\Sigma}(t) &=
-    \mean{\left(\int_0^t \dd s \, e^{\mat{A}(t-s)} \vec{\eta}(s)\right) \,
-          \left(\int_0^t \dd s' \, e^{\mat{A}(t-s')} \vec{\eta}(s')\right)^\top} \\
-  &= \int_0^t \int_0^t \dd s \, \dd s' \, e^{\mat{A}(t-s)} \,
-    \mean{\vec{\eta}(s) \, \vec{\eta}^\top(s')} \, e^{\transp{\mat{A}}(t-s')}  \\
-  &= \int_0^t \int_0^t \dd s \, \dd s' \, e^{\mat{A}(t-s)} \mat{R}_{\vec{\eta}}(s - s') e^{\transp{\mat{A}}(t-s')} \quad ,
+    \int_0^t \int_0^t \dd s \, \dd s' \,
+    e^{\mat{A}(t-s)} \,
+    \mat{R}_{\vec{\eta}}(s - s') \,
+    e^{\transp{\mat{A}}(t-s')} \quad .
 \end{align}
-where the stationarity of the forcing allows us to write $\mean{\vec{\eta}(s) \,
-\vec{\eta}^\top(s')} = \mat{R}_{\vec{\eta}}(s - s')$.
-% Derivation note: The matrix exponentials above are deterministic, so they can be
-% pulled out of the expectation. The only random quantity comes from \eta(t)
 We can rewrite this expression in the frequency domain by substituting the Fourier
 representation of the autocorrelation matrix $\mat{R}_{\vec{\eta}}$, i.e., the
 cross-power spectral density matrix $\mat{S}_{\vec{\eta}}(\omega)$
@@ -324,19 +322,18 @@ resulting time-dependent covariance $\mat{\Sigma}(t)$.
 The poles of $\mat{G}(\omega, t)$ are inherited from $\mat{H}(\omega)$, which determine
 which frequencies in the forcing spectrum contribute most strongly to the covariance
 growth.
-In the case of the shearing sheet, this determines how perturbations drive secular
-growth in the relative separation and velocity of disrupted binaries.
 
-\subsubsection{Example: White noise forcing in the shearing sheet}
+
+\subsection{Example: White noise forcing in the shearing sheet}
 
 When the forcing is isotropic white noise with a constant power spectrum, i.e.,
 \begin{align}
   \mat{S}_{\vec{f}}(\omega) &= S_0 \, \mat{I} \\
-  \mat{R}_{\vec{f}}(\tau) &= S_0 \, \delta(\tau) \, \mat{I} \quad , \\
+  \mat{R}_{\vec{f}}(\tau) &= S_0 \, \delta(\tau) \, \mat{I} \quad ,
 \end{align}
 where $S_0$ has units of $[\mathrm{acceleration}]^2 \times [\mathrm{time}]$ and can be
 interpreted as a diffusion coefficient in velocity space.
-The covariance matrix growth can be computed analytically from
+The time-dependent covariance matrix can be computed analytically from
 Equation~\ref{eq:cov-soln} using contour integration around the poles of the transfer
 function $\mat{H}(\omega)$.
 For the shearing sheet, the transfer function has a block-diagonal form,
@@ -390,5 +387,26 @@ So, both the position--position and velocity--velocity covariances grow linearly
 time.
 Compared to diffusion in free space, the variances grow slower with time because of the
 vertical oscillations (i.e., the $\frac{1}{\nu^2}$ factor).
+
+The in-plane block is more complicated because of the shear and Coriolis forces.
+It actually is more straightforward to compute the covariance matrix directly from
+Equation~\ref{eq:covariance-matrix-time} rather than using the frequency-domain
+approach.
+
+\todo{Copy over the appendix from the paper draft.}
+
+
+\section{Computing realistic forcing power spectra}
+
+For stellar encounters, the diffusion coefficient can be estimated from two-body
+relaxation theory as $S_0 \sim G^2 m_\star^2 n_\star \ln\Lambda / \sigma_\star$, where
+$n_\star$ is the number density of perturbers, $m_\star$ their typical mass,
+$\sigma_\star$ their velocity dispersion, and $\ln\Lambda$ the Coulomb logarithm.
+
+For dark matter subhalos, the forcing power spectrum can be computed by integrating over
+the subhalo mass function, spatial distribution, and velocity distribution.
+This requires specifying the mass--concentration relation to determine the density
+profiles of the subhalos, which affects the tidal forces they exert during encounters.
+
 
 \end{document}
