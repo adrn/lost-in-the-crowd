@@ -570,11 +570,25 @@ and
       \right]
 \end{align}
 
-TODO: cross-term, and position-velocity cross terms
+\todo{cross-term $\delta_x\delta_y$, and position-velocity cross terms}
 
-In the absence of noise,
 The physical interpretation is that velocity noise ($\gamma_x$, $\gamma_y$) converts to
 position displacement ($\delta_x$, $\delta_y$) through the shear.
+
+In the absence of noise, the relative position of a given set of initial conditions
+evolves deterministically, but the distribution of positions for an ensemble of orbits
+with similar but slightly different initial conditions will spread out over time because
+of phase mixing.
+We can also characterize this spread via the covariance matrix $\mat{V}(t)$ of the
+ensemble.
+The variance evolution of a small ensemble of initial conditions would be bounded in $x$
+and $z$ because of the oscillatory nature of the dynamics in those directions, but would
+grow $\mat{V}_{\delta_y \delta_y} \propto t^2$ as described in \citep{Helmi:1999}.
+
+When stochastic forcing is included, the spread of orbits in position space is enhanced
+because of the random velocity kicks.
+The phase mixing and shear combine to amplify the effect of velocity kicks in the plane,
+leading to the $t^3$ growth of $\mat{V}_{\delta_y \delta_y}$ at late times.
 
 
 \section{Computing realistic forcing power spectra}
@@ -589,5 +603,7 @@ the subhalo mass function, spatial distribution, and velocity distribution.
 This requires specifying the mass--concentration relation to determine the density
 profiles of the subhalos, which affects the tidal forces they exert during encounters.
 
+\bibliography{refs}{}
+\bibliographystyle{aasjournalv7}
 
 \end{document}

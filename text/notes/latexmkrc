@@ -7,4 +7,7 @@ $bibtex_use = 2;  # Run bibtex when needed, delete .bbl on clean
 # Add paths for custom packages
 ensure_path('TEXINPUTS', '../preamble//');
 ensure_path('TEXINPUTS', '../AASTeX7//');
+ensure_path('TEXINPUTS', '../refs//');
 ensure_path('BSTINPUTS', '../AASTeX7//');
+ensure_path('BSTINPUTS', '../refs//');
+ensure_path('BIBINPUTS', '../refs//');
