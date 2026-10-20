@@ -3,7 +3,39 @@
 %   increases exponentially with radius. So, diffusion of disrupted wide binaries should
 %   be faster for smaller guiding radii. Scale length of the disk is ~3 kpc, so from one
 %   side to the other of the solar neighborhood in Gaia, the stellar density changes by
-%   a factor of ~e ~ 2.7. So the diffusion rate should change by a similar factor.
+%   a factor of ~e ~ 2.7. So the diffusion rate should change by a similar factor?
+
+% \todo{A comment about how this was studied by JT09 with Monte Carlo simulations and a Fokker-Planck analytics, but here we show how to derive the full covariance structure analytically from the matrix exponential solution to the linearized equations of motion. And this is more general than JT09 because it gives the full 6D covariance, not just the 1D separation distribution, and it also gives physical insight into the dynamics via the eigenmode decomposition of the matrix exponential. Also, we can do this for any forcing power spectrum (could they have done that too?)}
+
+% % Dynamics introduced above is for individual systems, but we are interested in the
+% % distribution of an ensemble of disrupted binaries.
+% % Connect to phase mixing, secular growth from shear, Helmi and White
+
+% % Pick some simple initial distributions to proceed analytically. Demonstrate how this
+% % is a general framework for predicting the morphology of the distribution of disrupted
+% % binaries in phase space, and how the morphology encodes information about the tidal
+% % field.
+% % For example, predict structure in \delta_2 vs. \delta_perp=\sqrt{\delta_1^2 +
+% % \delta_3^2} space, and show corresponding velocity space and cross position-velocity
+% % structure
+
+% % As an aside, connect to and predict Jiang and Tremaine distribution of separations for
+% % disrupted binaries, and show how the power-law tail emerges from the secular growth
+% % from shear.
+
+% % NOTE (JT09 overlap): Be careful here. JT09 Figure 3 already shows the spatial
+% % distribution of disrupted binaries (tidal tails along y, anisotropic morphology,
+% % extent growing with initial a). If this section is just "here's what happens without
+% % noise" in the shearing sheet, JT09's simulations already demonstrate it numerically.
+% % To add value beyond JT09, this section should:
+% % (1) Show the full 2D covariance structure (dx-dy, dx-dvx, etc.) not just the 1D
+% %     separation distribution.
+% % (2) Use the matrix exponential / eigenmode decomposition to give physical insight
+% %     into *why* the distribution elongates along y (secular shear mode) vs. oscillating
+% %     in x (epicyclic mode).
+% % (3) Connect to the binary-centric coordinate projections that JT09 never considers.
+
+% \todo{Write this.}
 
 % \documentclass[twocolumn]{AASTeX7/aastex701}
 \documentclass[modern]{aastex701}
@@ -31,30 +63,58 @@
 Wide binary star systems --- ``wide binaries'' --- in the Milky Way are gradually
 disrupted by a combination of the smooth tidal field and stochastic perturbations from
 passing stars and other perturbers (i.e., gravitational noise).
-While the survival statistics and dynamics of bound wide binaries have been extensively
-studied, the subsequent evolution of disrupted pairs --- ``comoving stars'' --- has not
-been studied in realistic Galactic environments.
-Here we develop an analytical framework for predicting the post-disruption phase-space
-evolution of ionized wide binaries under the combined influence of the Galactic tidal
-field and stochastic velocity perturbations.
-We model the relative motion as a six-dimensional stochastic process and derive
-closed-form solutions for the time-dependent covariance matrix and marginal
-distributions of observable quantities.
-Our solutions predict \todo{BLAH}.
-We validate the analytical results using numerical integration of the stochastic
-differential equations and discuss the domain of validity of our linear approximation.
-This framework provides a foundation for interpreting the growing catalog of comoving
-stellar pairs from \textit{Gaia} as sensitive tracers of Galactic structure and the
-spectrum of gravitational perturbations from the interstellar medium, dark matter
-subhalos, and other sources.
+While the survival statistics and dynamics of bound wide binaries have been studied in
+this context, the subsequent evolution of disrupted pairs --- ``comoving stars'' --- has
+not been modeled in detail.
+Here we develop a general framework for predicting the post-disruption phase-space
+evolution of disrupted wide binaries under the combined influence of the Galactic tidal
+field and stochastic gravitational perturbations.
+\todo{TMI}
+We model the relative separation of a disrupted pair as a linear stochastic differential
+equation and compute the time-dependent covariance matrix via the Lyapunov integral.
+We introduce ``binary-centric'' coordinates that decompose the relative separation into
+a shear-aligned component and a transverse component, and we derive closed-form
+expressions for the time-dependent covariance matrix of these quantities in the shearing
+sheet approximation.
+We find that the distribution of disrupted pairs is strongly anisotropic: The variance
+along the shear direction grows as $t^3$ when stochastic forcing is present, compared to
+$t^2$ from phase mixing alone, while the transverse and vertical variances grow linearly
+with $t$ in the presence of forcing.
+These power-law scalings encode information about the amplitude and spectral shape of
+the gravitational noise.
+% NOTE (JT09 overlap): The t^3 scaling for the shear-direction variance is already in
+% Jiang & Tremaine (2009). Must cite JT09 and frame as "consistent with / extending."
+% Genuinely new claims: (1) full 6x6 covariance from the Lyapunov integral,
+% (2) colored noise via state augmentation, (3) numerical covariance integration on
+% arbitrary orbits via the Lyapunov ODE, (4) binary-centric coordinates.
+\todo{bad} We extend some qualitative predictions to disrupted binaries on eccentric and
+halo-like Galactic orbits where the shearing sheet approximation is invalid.
+The morphology of the comoving pair distribution in binary-centric coordinates provides
+a new observable diagnostic of the local gravitational environment in the Milky Way.
 \end{abstract}
 
-% =====================================================================================
 
 \section{Introduction}
 \label{sec:intro}
 
 \todo{Write this.}
+
+% NOTE (JT09 overlap): Cite Jiang \& Tremaine (2009) prominently in the intro. They
+% already study the post-disruption evolution of wide binaries in Hill's approximation
+% with white-noise kicks, including: (1) Monte Carlo simulations of 50k binaries evolved
+% 10 Gyr, (2) a 1D Fokker-Planck equation for the energy distribution (from Weinberg et
+% al. 1987), (3) an analytic appendix for the guiding-center separation of escaped
+% binaries that gives Var(y_g) ~ t^3 and the full (y_g, v_g) Gaussian. They also show
+% the phase-space density of binary companions exceeds the field out to ~100 pc and
+% predict a correlation signal detectable by Gaia.
+%
+% Frame this paper as: "extending the analysis of JT09 to a Lyapunov covariance
+% framework that (a) provides the full 6D covariance structure, (b) handles colored
+% and anisotropic forcing via state augmentation, and (c) generalizes beyond the
+% shearing sheet via numerical integration of the Lyapunov ODE along arbitrary orbits
+% in binary-centric coordinates."
+%
+% Do NOT let a referee discover the overlap --- be upfront about what JT09 already did.
 
 Motivation: study how disrupted wide binaries evolve up to the point where they become
 hard to distinguish from random pairings of field stars. Probably somewhere between
@@ -69,23 +129,56 @@ treated as two test particles in an external Galactic potential with no mutual
 interaction.
 The relevant state vector is the six-dimensional relative phase-space separation, not a
 distribution function.
-This simplification reduces the problem to a standard driven linear system, solvable by
-elementary methods, while retaining the essential physics: the transfer function
-$\mat{H}(\omega)$ has poles at the natural frequencies of the tidal dynamics,
-determining which components of the stochastic forcing couple most efficiently to the
-binary's evolution.
+This simplification reduces the problem to a standard driven linear system
+\citep[e.g.,][]{Astrom:2008}, whose covariance evolution is governed by a Lyapunov
+integral.
+The Lyapunov integral gives the full $6 \times 6$ phase-space covariance matrix in a
+single computation, extends naturally to colored (non-white) and anisotropic forcing via
+state augmentation, and generalizes to arbitrary orbits through numerical integration of
+the covariance ordinary differential equation.
+
+% NOTE (methodology): Name the approach explicitly here when writing the intro. Call it
+% the "Lyapunov covariance framework" or "linear stochastic systems approach." The key
+% objects are:
+%   - The state vector w(t) (Langevin equation: dw = A w dt + eta dt)
+%   - The matrix exponential K(t) = exp(A t) (impulse response / Green's function)
+%   - The covariance Sigma(t) via the Lyapunov integral:
+%       Sigma(t) = int_0^t K(u) Q K^T(u) du
+%   - For colored noise: state augmentation (append OU process to w, get
+%       augmented A-tilde, apply same Lyapunov integral)
+%   - For arbitrary orbits: numerical integration of the Lyapunov ODE
+%       dSigma/dt = A(t) Sigma + Sigma A^T(t) + Q(t)
+%
+% This contrasts with JT09's Fokker-Planck approach. Both give identical results for
+% white noise + linear dynamics (Gaussian covariance satisfying the same ODE). The
+% distinction matters for generalization:
+%   (1) Full dimensionality: we get the complete 6x6 covariance in one computation.
+%       JT09 projected to 1D (y_g) and solved a 2D FP equation.
+%   (2) Colored noise via state augmentation: the FP approach assumes Markovian
+%       (white) forcing; colored noise requires augmenting the state space regardless.
+%   (3) Arbitrary orbits: the Lyapunov ODE works with time-dependent A(t).
+%   (4) Anisotropic forcing: handled naturally by the matrix Q.
+%
+% Limitation: only gives second-order statistics (mean and covariance), not the full
+% PDF. For Gaussian forcing + linear system this is sufficient. For non-Gaussian
+% forcing (rare strong encounters), the covariance misses heavy tails.
+
 
 \section{Setup and Dynamics Review}
 \label{sec:setup}
 
+% tidal dynamics, state vector, linearization, shearing sheet as a special case
+
 We will consider a disrupted binary-star system consisting of two stars with masses
 $m_1$ and $m_2$ at positions $\vec{x}_1$ and $\vec{x}_2$ in the Galaxy.
-The center of mass position (i.e. the barycenter) of the pair is then given by
+Really this could be any pair of stars that are gravitationally unbound, but here we
+focus on disrupted binaries as a motivating example.
+The center of mass position (the barycenter) of the pair is then given by
 \begin{equation}
   \vec{x}_{\mathrm{bary}} =
     \frac{m_1 \, \vec{x}_1 + m_2 \, \vec{x}_2}{m_1 + m_2} \quad .
 \end{equation}
-We will assume that the stars orbit within the (assumed smooth and static) Galactic
+We will assume that the stars orbit within the (for now, smooth and static) Galactic
 gravitational potential $\Phi(\vec{x})$ with Galactocentric velocities $\vec{v}_1$ and
 $\vec{v}_2$ and no mutual gravitational interaction (i.e., they act like two independent
 test particles in the potential).
@@ -132,31 +225,31 @@ For a pair of stars orbiting in the Galactic disk, the smallest relevant scale i
 vertical scale height of the disk, which is around a few hundred parsecs \citep{TODO}.
 In the stellar halo, the relevant scale is the scale radius of the dark matter halo,
 which is significantly larger (of order 10 kpc; \citealt{TODO}).
-Thus, for pairs with separations up to a few tens of parsecs in the disk, and a few
-hundred parsecs in the halo, this linearized approximation should be accurate.
+Thus, for pairs with separations up to $\approx 10^1$--$10^2~\unit{\parsec}$ in the
+disk, and $\approx 10^2$--$10^3~\unit{\parsec}$ in the halo, this linearized
+approximation should be accurate.
 
-The eigenvalues of the tidal tensor determine the character of motion along each
-principal direction: positive eigenvalues $T_i > 0$ correspond to oscillation with a
-frequency $\sqrt{T_i}$, while negative eigenvalues $T_i < 0$ correspond to exponential
-growth at rate $\sqrt{|T_i|}$.
-In general, the tidal tensor is time-dependent in that it depends on the barycenter
-position of the stars under consideration, and the barycenter orbits within the Galaxy.
+% The eigenvalues of the tidal tensor determine the character of motion along each
+% principal direction: positive eigenvalues $T_i > 0$ correspond to oscillation with a
+% frequency $\sqrt{T_i}$, while negative eigenvalues $T_i < 0$ correspond to exponential
+% growth at rate $\sqrt{|T_i|}$.
 
 
 \subsection{The Shearing Sheet} \label{sec:shearing-sheet}
 
-A common approximation for simplifying and studying the dynamics of pairs or ensembles
-of stars in the Galaxy is to work in the ``shearing sheet'' or epicyclic approximation
-\citep[e.g.,][]{TODO, Oort}.
+In general, the tidal tensor is time-dependent in that it depends on the barycenter
+position of a pair of stars, and the barycenter itself orbits within the Galaxy.
+A common simplification for studying the dynamics of pairs or ensembles of stars in the
+Galaxy is to work in the ``shearing sheet'' \citep[e.g.,][]{TODO, Oort}.
 In this approximation, one works in a local Cartesian frame that co-rotates with the
 Galaxy at a fixed radius, assuming that the barycenter of the pair of stars is on
 a circular orbit.
 The tidal tensor is then constant and diagonal, but the equations of motion include
 additional fictitious forces because of the rotating reference frame.
 This approximation is mainly valid for stars in the Galactic disk with small
-eccentricities and vertical excursions.
+eccentricities and vertical excursions, and has a long history of use in studies of disk
+dynamics and stability \citep[e.g.,][]{TODO}. %Toomre:1964, Goldreich:1965, Julian:1966, Binney:2008, others?
 
-\todo{audit signs - I want x to point from Sun to GC, not radially}
 The equations of motion for the relative separation in any time-dependent reference
 frame can be written as
 \begin{align}
@@ -183,19 +276,25 @@ so the equations of motion can be written in component form as
       (\Omega^2 - T_{yy}) \, \delta_y - 2 \, \Omega \, \dot{\delta}_x\\
       - T_{zz} \, \delta_z
     \end{pmatrix} \quad ,
-    % \\
-    % &=
-    % \begin{pmatrix}
-    %   (4\,\Omega^2 - \kappa^2) \, \delta_x + 2 \, \Omega \, \dot{\delta}_y\\
-    %   - 2 \, \Omega \, \dot{\delta}_x\\
-    %   - \nu^2 \, \delta_z
-    % \end{pmatrix} \quad ,
 \end{align}
-or equivalently in terms of the epicyclic $\kappa$ and vertical $\nu$ frequencies by
-using the relations $\kappa^2 = T_{xx} + 3\,\Omega^2$ and $\nu^2 = T_{zz}$
+or equivalently in terms of the epicyclic $\kappa$ and vertical $\nu$ frequencies
+\begin{align}
+  \begin{pmatrix}
+    \ddot{\delta}_x \\ \ddot{\delta}_y \\ \ddot{\delta}_z
+  \end{pmatrix} &=
+  \begin{pmatrix}
+    (4\,\Omega^2 - \kappa^2) \, \delta_x + 2 \, \Omega \, \dot{\delta}_y\\
+    - 2 \, \Omega \, \dot{\delta}_x\\
+    - \nu^2 \, \delta_z
+  \end{pmatrix}
+\end{align}
+by using the relations $\kappa^2 = T_{xx} + 3\,\Omega^2$ and $\nu^2 = T_{zz}$
 \citep[e.g.,][]{Binney:2008}.
-% where $\kappa$ is the epicyclic frequency with $\kappa^2 = T_{xx} + 3\,\Omega^2$ and
-% $\nu$ is the vertical frequency with $\nu^2 = T_{zz}$ \citep[e.g.,][]{Binney:2008}.
+The standard implications that can be gleaned from these equations of motion are that
+(1) the vertical motion is decoupled from the in-plane motion and is a simple harmonic
+oscillator with frequency $\nu$, and (2) the in-plane motion is coupled and has two
+normal modes: an epicyclic oscillation with frequency $\kappa$ and a secular growth mode
+from the shear.
 
 For reasons that will become clear below, we rewrite the second-order differential
 equations above as a system of first-order differential equations by defining the
@@ -230,6 +329,12 @@ where the $6 \times 6$ matrix $\mat{A}$ is defined as given by
 where $\mat{0}$ is the $3 \times 3$ zero matrix, $\mat{I}$ is the $3 \times 3$ identity
 matrix, $\tilde{\mat{T}}$ is an effective tidal matrix that includes the centrifugal
 term from the rotating frame, and $\mat{C}$ is the Coriolis matrix.
+For the unforced shearing sheet, this system is Hamiltonian: the flow generated by
+$\mat{A}$ preserves phase-space volume ($\mathrm{Tr}(\mat{A}) = 0$) and its eigenvalues
+come in conjugate pairs.
+We emphasize this because in Section~\ref{sec:stochastic-forcing} we will break this
+Hamiltonian structure by adding stochastic forcing, which drives diffusion in phase
+space.
 
 The general solution to Equation~\ref{eq:linear-eom} is
 \begin{equation}
@@ -248,12 +353,298 @@ For the shearing sheet, the matrix $\mat{A}$ is not diagonalizable because it ha
 double zero (defective) eigenvalue, which corresponds to the secular growth (instead of
 oscillation) from the shear in the $x$--$y$ plane.
 
-\todo{Say more about connection to Helmi and White here. The secular growth has what power-law index?}
 
+\subsection{Binary-centric Coordinates}
+\label{sec:binary-coords}
+
+Generic orbits in the Galaxy are not circular, so the barycenter of a typical disrupted
+binary will follow an eccentric orbit with a time-varying tidal field.
+A natural generalization of the shearing sheet for an arbitrary disrupted binary is to
+work in frame defined by the instantaneous position and velocity of its barycenter.
+That is, we define an instantaneous, Cartesian coordinate system $(\hat{e}_1, \hat{e}_2,
+\hat{e}_3)$ using the barycentric velocity $\vec{v}_{\mathrm{bary}}$ and the
+Galactocentric position $\vec{x}_{\mathrm{bary}}$ such that
+\begin{align}
+  \hat{e}_2 &= \frac{\vec{v}_{\mathrm{bary}}}{|\vec{v}_{\mathrm{bary}}|}, \\
+  \hat{r}   &= \frac{\vec{x}_{\mathrm{bary}}}{|\vec{x}_{\mathrm{bary}}|}, \\
+  \hat{e}_3 &= \frac{\hat{r} \times \hat{e}_2}{|\hat{r} \times \hat{e}_2|}, \\
+  \hat{e}_1 &= \hat{e}_2 \times \hat{e}_3.
+\end{align}
+so $\hat{e}_2$ points along the direction of motion of the barycenter, $\hat{e}_3$ is
+perpendicular to both the velocity and the Galactocentric radius vector, and $\hat{e}_1$
+completes the right-handed system; We refer to this as the ``binary-centric'' frame.
+For a circular orbit in the disk midplane, these basis vectors are equivalent to the
+$(\hat{x}, \hat{y}, \hat{z})$ directions of the shearing sheet.
+
+This frame is defined purely from the binary's kinematics, meaning it is applicable to
+any barycenter orbit without working in a global coordinate system.
+In these coordinates, the shear acts primarily along $\hat{e}_2$, analogous to the
+shearing sheet case where the shear acts along the $y$-direction.
+Distributions of $(\delta_1, \delta_2)$ or $(\delta_1, \delta_3)$ (i.e., the relative
+separation projected into the binary-centric frame) for an ensemble of disrupted
+binaries are expected to elongate along $\hat{e}_2$ due to shear, and the correlation
+between $\gamma_i$ and $\delta_j$ encodes information about the tidal tensor $T_{ij}$
+projected onto this basis.
+
+\todo{
+  Should we write out the equations of motion for a general orbit in this system?
+  It's a pain because the basis is time-dependent, but it might be nice to have the
+  explicit form of the equations of motion in this frame to show how the tidal tensor
+  projects onto the binary-centric basis, and to show how the time-dependence of the
+  basis leads to additional terms in the equations of motion?
+  % For non-circular orbits, A(t) is time-dependent, so the matrix exponential solution
+  % does not apply. But the Lyapunov ODE (Equation~\ref{eq:lyapunov-ode-general})
+  % can be integrated numerically along any orbit. See Section~\ref{sec:numerical-lyapunov}.
+}
+
+
+\section{Deterministic Evolution of Disrupted Binaries}
+\label{sec:deterministic-evo}
+
+Before considering the impact of gravitational noise, we start by reviewing the
+deterministic evolution of a population of disrupted binaries under the influence of the
+Galactic tidal field alone.
+The deterministic dynamics of disrupted wide binaries in Hill's approximation have been
+studied numerically by \citet{Jiang:2010}, who evolved ensembles of $\sim 5 \times
+10^4$ binaries via Monte Carlo simulations and showed that the spatial distribution of
+disrupted pairs forms elongated tidal tails along the shear direction (their Figure~3).
+Here we derive the full phase-space covariance structure analytically from the matrix
+exponential solution (Equation~\ref{eq:linear-solution}), which gives physical insight
+into the dynamics through the eigenmode decomposition and naturally provides the
+complete $6 \times 6$ covariance --- including position--velocity cross-correlations ---
+that is not accessible from the 1D separation distribution alone.
+
+% NOTE (JT09 overlap): JT09 Figure 3 shows the spatial distribution of disrupted
+% binaries (tidal tails along y, anisotropic morphology, extent growing with initial a).
+% Our value-add here is: (1) full 2D covariance structure (dx-dy, dx-dvx, etc.),
+% (2) eigenmode decomposition giving physical insight into WHY the distribution
+% elongates along y (secular shear mode) vs. oscillating in x (epicyclic mode),
+% (3) binary-centric coordinate projections that JT09 never considers.
+
+
+\subsection{Covariance evolution from the matrix exponential}
+\label{sec:deterministic-cov}
+
+The dynamics derived in Section~\ref{sec:setup} describe individual pairs, but we
+are interested in the distribution of an ensemble of disrupted binaries.
+After disruption, each pair has some initial state $\vec{w}_0 = \transp{(\vec{\delta}_0,
+\vec{\gamma}_0)}$ drawn from a distribution that reflects the conditions at the moment
+of unbinding.
+We characterize the spread of the ensemble through the covariance matrix
+\begin{equation}
+  \mat{V}(t) = \mean{(\vec{w}(t) - \mean{\vec{w}(t)})
+                     \,\transp{(\vec{w}(t) - \mean{\vec{w}(t)})}} \quad ,
+  \label{eq:V-def}
+\end{equation}
+where the expectation is over the ensemble of initial conditions.
+Since the deterministic solution is $\vec{w}(t) = \mat{K}(t)\,\vec{w}_0$
+(Equation~\ref{eq:linear-solution}), the covariance evolves as
+\begin{equation}
+  \mat{V}(t) = \mat{K}(t) \, \mat{V}_0 \, \transp{\mat{K}}(t) \quad ,
+  \label{eq:V-deterministic}
+\end{equation}
+where $\mat{V}_0 = \mat{V}(0)$ is the initial covariance and $\mat{K}(t) =
+e^{\mat{A} t}$ is the matrix exponential (Equation~\ref{eq:Kxy}).
+This expression encodes all of the deterministic phase-space evolution: phase mixing,
+shear amplification, and the coupling between position and velocity subspaces through
+the tidal dynamics.
+
+We note the distinct roles of Equation~\ref{eq:V-deterministic} (deterministic spread
+of initial conditions) and the Lyapunov integral introduced in
+Section~\ref{sec:lyapunov} below (stochastic spread from continuous forcing).
+The full covariance of the ensemble at time $t$ is the sum:
+$\mat{V}(t) + \mat{\Sigma}(t)$, where $\mat{\Sigma}(t)$ is the noise-driven covariance
+computed in Section~\ref{sec:stochastic-forcing}.
+At early times after disruption, the deterministic term dominates; at late times, the
+stochastically driven term overtakes it because $\mat{\Sigma}$ grows without bound
+while the oscillatory components of $\mat{V}$ remain bounded.
+
+
+\subsection{Eigenmode decomposition and secular growth}
+\label{sec:eigenmodes}
+
+The structure of the matrix exponential $\mat{K}(t) = e^{\mat{A} t}$ is determined by
+the eigenvalues of $\mat{A}$, which for the shearing sheet are $\lambda = 0, 0,
+\pm i\kappa, \pm i\nu$ (Section~\ref{sec:shearing-sheet}).
+Each eigenvalue contributes a distinct mode to the time evolution:
+
+\begin{itemize}
+\item \emph{Epicyclic mode} ($\lambda = \pm i\kappa$): Oscillatory motion in the
+$x$--$y$ plane at the epicyclic frequency.
+This mode produces bounded oscillations in $\delta_x$ and $\gamma_x$, and contributes
+oscillatory terms to $\delta_y$ through the Coriolis coupling.
+The $\delta_x$ variance of the ensemble oscillates but does not grow secularly.
+
+\item \emph{Vertical mode} ($\lambda = \pm i\nu$): Simple harmonic oscillation in the
+$z$ direction at the vertical frequency $\nu$.
+The vertical and in-plane dynamics are decoupled, so this mode contributes only to
+$\delta_z$ and $\gamma_z$.
+
+\item \emph{Shear mode} ($\lambda = 0, 0$, defective): The double zero eigenvalue
+arises because the shearing sheet has a continuous family of circular orbits at
+different radii.
+A radial displacement $\delta_x$ leads to a different guiding-center radius, hence a
+different azimuthal velocity, producing a linearly growing azimuthal separation:
+$\delta_y(t) \sim \delta_y(0) + (A_{\mathrm{Oort}} \, \delta_x(0)) \, t$
+where $A_{\mathrm{Oort}} = -(1/2)\,R \,\dd\Omega/\dd R$ is the first Oort constant.
+\todo{check the sign and coefficient of this expression.}
+Because $\mat{A}$ is not diagonalizable (the zero eigenvalue has a $2 \times 2$ Jordan
+block), $\mat{K}(t)$ contains terms linear in $t$ rather than purely exponential or
+oscillatory --- this is the hallmark of secular shear growth.
+\end{itemize}
+
+The shear mode dominates the long-time deterministic evolution.
+After many epicyclic periods ($t \gg \kappa^{-1}$), the oscillatory contributions to
+$\mat{V}(t)$ average to bounded values while the shear contribution continues to grow.
+Specifically, the variance in the shear direction grows as
+\begin{equation}
+  V_{\delta_y \delta_y}(t) \propto t^2 \qquad (t \gg \kappa^{-1})
+  \label{eq:V-dydy-det}
+\end{equation}
+as found in studies of phase mixing in disk potentials \citep[e.g.,][]{Helmi:1999}.
+This $t^2$ growth reflects the ballistic spreading of an initial velocity dispersion by
+the shear: pairs with slightly different $\delta_x$ (and hence different guiding-center
+radii) drift apart in $\delta_y$ at a rate proportional to the initial spread.
+The transverse variance $V_{\delta_x \delta_x}$ and vertical variance $V_{\delta_z
+\delta_z}$ remain bounded, oscillating at frequencies $\kappa$ and $\nu$ respectively.
+
+\todo{This $t^2$ scaling is to be contrasted with the $t^3$ growth that arises when
+stochastic forcing is included (Section~\ref{sec:white-noise-shearing}). The additional
+power of $t$ comes from the continuous injection of velocity noise: whereas deterministic
+evolution ballistically stretches a fixed initial spread, stochastic forcing
+continuously seeds new perturbations that are each subsequently amplified by the shear.}
+
+
+\subsection{Covariance morphology in the shearing sheet}
+\label{sec:det-morphology}
+
+To make the covariance structure concrete, we consider an ensemble of disrupted binaries
+with isotropic initial conditions: $\mat{V}_0 = \sigma_{\delta}^2 \, \mat{I}_{\delta}
++ \sigma_{\gamma}^2 \, \mat{I}_{\gamma}$, where $\mat{I}_{\delta}$ and
+$\mat{I}_{\gamma}$ are identity matrices in the position and velocity subspaces
+respectively.
+\todo{Check that this is a sensible initial condition.
+For binaries disrupted at the tidal radius, the initial separation is $|\vec{\delta}_0|
+\sim r_t$ and the initial relative velocity is of order the internal orbital velocity
+$\sim \sqrt{G m / r_t}$, which is small compared to the shear velocity across the tidal
+radius.
+Actually, what matters is the \emph{distribution} of initial conditions across the
+ensemble --- do all binaries disrupt with the same $\delta_0$, or is there a spread?
+The answer depends on the distribution of binary semi-major axes and the disruption
+mechanism. For now, assume a spread.}
+
+Using the explicit form of $\mat{K}_{xy}(t)$ (Equation~\ref{eq:Kxy}) in
+Equation~\ref{eq:V-deterministic}, the in-plane position covariance is
+\begin{equation}
+  \mat{V}_{\delta\delta}^{(xy)}(t) =
+    \begin{pmatrix}
+      V_{\delta_x \delta_x}(t) & V_{\delta_x \delta_y}(t) \\
+      V_{\delta_x \delta_y}(t) & V_{\delta_y \delta_y}(t)
+    \end{pmatrix} \quad .
+\end{equation}
+At late times ($t \gg \kappa^{-1}$), the dominant behavior is:
+\begin{align}
+  V_{\delta_x \delta_x}(t) &\sim \text{bounded (oscillatory)} \\
+  V_{\delta_x \delta_y}(t) &\propto t \\
+  V_{\delta_y \delta_y}(t) &\propto t^2 \quad .
+  \label{eq:V-inplane-late}
+\end{align}
+The cross-term $V_{\delta_x \delta_y} \propto t$ reflects the correlation between
+radial displacement and azimuthal drift induced by the shear: pairs displaced outward
+(larger $\delta_x$) drift ahead (larger $\delta_y$), producing a tilted distribution in
+the $\delta_x$--$\delta_y$ plane.
+
+\todo{Explicit evaluation of $\mat{K}(t) \, \mat{V}_0 \, \transp{\mat{K}}(t)$ using
+Equation~\ref{eq:Kxy}.
+Give full analytic expressions for $V_{\delta_x \delta_x}(t)$, $V_{\delta_x
+\delta_y}(t)$, $V_{\delta_y \delta_y}(t)$ as functions of $\sigma_\delta$,
+$\sigma_\gamma$, $\kappa$, $\Omega$, $t$.
+Also give the velocity--velocity and position--velocity blocks. These are important
+because in Gaia we observe positions and proper motions, so the full pos-vel covariance
+is the observable.}
+
+\todo{Make a figure: 2D covariance ellipses in the $\delta_x$--$\delta_y$,
+$\delta_x$--$\gamma_x$, and $\delta_y$--$\gamma_y$ planes at several times $t =
+0.5\,\kappa^{-1}$, $2\,\kappa^{-1}$, $10\,\kappa^{-1}$, showing the transition from
+isotropic to shear-dominated morphology.}
+
+
+\subsection{Connection to observed comoving pairs}
+\label{sec:det-connection}
+
+The deterministic covariance morphology provides baseline predictions for what disrupted
+binary populations should look like \emph{in the absence of gravitational noise}.
+In the binary-centric frame (Section~\ref{sec:binary-coords}), the shear direction
+corresponds to $\hat{e}_2$ (along the velocity of the barycenter), so we expect:
+\begin{itemize}
+\item The distribution of $(\delta_1, \delta_2)$ (radial vs.\ shear separation) should
+be elongated along $\delta_2$, with an aspect ratio that grows as $\sim t$.
+\item The distribution of $(\delta_1, \delta_3)$ (radial vs.\ vertical separation)
+should remain roughly isotropic for disk orbits, since both directions are oscillatory.
+\item The $\delta_2$--$\gamma_2$ correlation should reveal the shear rate, connecting
+directly to the local Oort constants.
+\end{itemize}
+
+Deviations from these deterministic predictions --- in particular, excess variance in
+$\delta_x$ and $\delta_z$ beyond what phase mixing can produce, or a change in the
+$t$-scaling of $V_{\delta_y \delta_y}$ from $t^2$ to $t^3$ --- signal the presence of
+stochastic forcing, which we model in
+Section~\ref{sec:stochastic-forcing}.
+
+\todo{
+  Can we estimate the timescale at which the stochastic term overtakes the
+  deterministic term? This depends on the ratio $S_0 / \sigma_\gamma^2$, i.e., the
+  noise power relative to the initial velocity spread. For wide binaries disrupted at
+  $a \sim 0.1~\unit{\parsec}$, the internal velocity is $v \sim
+  0.3~\unit{\km\per\s}$, and the velocity diffusion coefficient from stellar
+  encounters is $S_0 \sim ???$. So the crossover time is $\sim ???$.
+}
+
+
+\section{Stochastic Forcing}
+\label{sec:stochastic-forcing}
+
+\todo{Intro blob about why stochastic forcing is important for wide binaries}
+
+% Stochastic forcing: Lyapunov covariance framework, white noise analytics, colored
+% noise via state augmentation, numerical Lyapunov ODE for arbitrary orbits
+
+% NOTE (JT09 overlap): The white-noise case is the most dangerous for overlap. JT09's
+% appendix already solves the 1D Fokker-Planck for (y_g, v_g) of escaped binaries and
+% gets the same t^3 and t scalings. Their approach:
+%   - 1D Fokker-Planck: df/dt + v_g df/dy_g = (1/2) D_g d^2f/dv_g^2
+%   - Solution: bivariate Gaussian in (y_g, v_g) with Var(y_g) ~ D_g t^3
+%   - Marginal: f(y_g) ~ exp(-3 y_g^2 / (2 D_g t^3))
+% OUR approach:
+%   - Full 6D Lyapunov integral
+%   - Same scaling laws emerge, BUT we also get Sigma_{dx dx} ~ t (which they don't
+%     state), the full pos-vel cross terms, and the vertical block.
+%
+% When presenting the white-noise result, explicitly note:
+%   "This is consistent with the result of Jiang & Tremaine (2009), who derived
+%   Var(y_g) ~ D_g t^3 from a 1D Fokker-Planck equation. Our framework recovers their
+%   result as a special case of the full covariance matrix."
+%
+% The GENUINELY NEW parts of this section are:
+%   (1) The Lyapunov integral giving the full 6x6 covariance
+%   (2) Extension to colored noise via state augmentation (Section 5.2)
+%   (3) Numerical covariance integration for arbitrary orbits (Section 5.3)
+%   (4) Extension to anisotropic forcing --- JT09 assumes isotropic Maxwellian
 
 \subsection{Noise and time-dependent forcing} \label{sec:forcing}
 
 \todo{Note that this follows \citep{Astrom:2008}}
+
+% NOTE (methodology): When introducing this subsection, state the approach clearly.
+% Something like:
+%   "Rather than writing a Fokker-Planck equation for the probability density of the
+%   relative separation (as done by, e.g., Weinberg et al. 1987; Jiang & Tremaine
+%   2009), we work directly with the covariance matrix of the state vector, which
+%   for a linear system driven by stationary noise is given by a Lyapunov integral
+%   (Section X). This approach gives the full 6x6 phase-space covariance in a single
+%   computation, extends to colored and anisotropic forcing via state augmentation
+%   (Section X.X), and generalizes to arbitrary orbits through numerical integration
+%   of the covariance ODE (Section X.X)."
 
 The equations of motion above for the shearing sheet describe the evolution of the
 relative separation of two stars in a static tidal field.
@@ -316,35 +707,9 @@ For convenience, we also define
   \mat{R}_{\vec{\eta}}(\tau) &= \mean{\vec{\eta}(t)\,\transp{\vec{\eta}}(t+\tau)}
     \quad .
 \end{align}
-We are interested in the response of the system (i.e., the evolution of the relative
-separation and velocity) to this forcing.
-
-With this setup, the power spectrum of the response in the state vector $\vec{w}$ can be
-written in terms of the transfer function $\mat{H}(\omega)$ as
-\begin{equation}
-  \mat{S}_{\vec{w}}(\omega) =
-    \mat{H}(\omega) \, \mat{S}_{\vec{\eta}} \, \mat{H}^\dagger(\omega) \quad ,
-\end{equation}
-where the transfer function is given by
-\begin{equation}
-  \mat{H}(\omega) =
-    (i\,\omega \, \mat{I} - \mat{A})^{-1}
-\end{equation}
-and determines how each frequency component of the input forcing maps to the output
-state (i.e., the evolution of the position and velocity differences of the disrupted
-binary).
-
-The eigenvalues of $\mat{A}$ determine the poles of the transfer function
-$\mat{H}(\omega)$, which we know from Section~\ref{sec:shearing-sheet} occur at $\omega
-= 0, \pm\kappa, \pm\nu$.
-Forcing at frequencies near these natural frequencies (i.e., resonant forcing) couples
-efficiently to the system \citep[e.g.,][]{Yavetz:2025}.
-
-While the power spectrum $\mat{S}_{\vec{w}}(\omega)$ characterizes the frequency-domain
-response and is useful for intuition-building, we are ultimately interested in the
-time-domain evolution of the phase-space covariance matrix $\mat{\Sigma}_{\vec{w}}(t)$,
-which describes how an ensemble of disrupted binaries spreads in phase space as a
-function of time since disruption.
+We are interested in the time-domain evolution of the phase-space covariance matrix
+$\mat{\Sigma}_{\vec{w}}(t)$, which describes how an ensemble of disrupted binaries
+spreads in phase space as a function of time since disruption.
 This covariance matrix is given by
 \begin{equation}
   \mat{\Sigma}_{\vec{w}}(t) =
@@ -372,94 +737,79 @@ Fortunately, the covariance matrix $\mat{\Sigma}_{\vec{w}}(t)$ depends only on t
 zero-mean fluctuations of the forcing.}
 then the mean state evolves deterministically as $\mean{\vec{w}(t)} = e^{\mat{A} t} \,
 \vec{w}_0$ (i.e. the same as Equation~\ref{eq:linear-solution}, because the forcing
-averages out), so the covariance matrix is given by
+averages out).
+
+\subsubsection{White noise forcing and the Lyapunov integral} \label{sec:lyapunov}
+
+We first consider the simplest case: white noise forcing, where the autocorrelation is
+$\mat{R}_{\vec{\eta}}(\tau) = \mat{Q} \, \delta(\tau)$ with a constant noise covariance
+matrix $\mat{Q}$.
+The covariance matrix of the state vector is then
 \begin{align}
   \mat{\Sigma}(t) &=
     \mean{\left(\int_0^t \dd s \, e^{\mat{A}(t-s)} \vec{\eta}(s)\right) \,
           \left(\int_0^t \dd s' \, e^{\mat{A}(t-s')} \vec{\eta}(s')\right)^\top} \\
   &= \int_0^t \int_0^t \dd s \, \dd s' \, e^{\mat{A}(t-s)} \,
-    \mean{\vec{\eta}(s) \, \vec{\eta}^\top(s')} \, e^{\transp{\mat{A}}(t-s')}  \\
-  &= \int_0^t \int_0^t \dd s \, \dd s' \, e^{\mat{A}(t-s)} \mat{R}_{\vec{\eta}}(s - s') e^{\transp{\mat{A}}(t-s')} \quad ,
+    \mat{Q} \, \delta(s - s') \, e^{\transp{\mat{A}}(t-s')}  \\
+  &= \int_0^t \dd u \, e^{\mat{A} u} \, \mat{Q} \, e^{\transp{\mat{A}} u}
+    \quad . \label{eq:lyapunov-integral}
 \end{align}
-where the stationarity of the forcing allows us to write $\mean{\vec{\eta}(s) \,
-\vec{\eta}^\top(s')} = \mat{R}_{\vec{\eta}}(s - s')$.
-% Derivation note: The matrix exponentials above are deterministic, so they can be
-% pulled out of the expectation. The only random quantity comes from \eta(t)
-We can rewrite this expression in the frequency domain by substituting the Fourier
-representation of the autocorrelation matrix $\mat{R}_{\vec{\eta}}$, i.e., the
-cross-power spectral density matrix $\mat{S}_{\vec{\eta}}(\omega)$
-(Equation~\ref{eq:cross-psd}):
+This is the \emph{Lyapunov integral} for the time-dependent covariance of a
+stochastically-forced linear system \citep[e.g.,][]{Astrom:2008}.
+For isotropic white noise forcing with power $S_0$, the noise covariance matrix is
 \begin{align}
-  \mat{\Sigma}(t) &=
-    \int_0^t \int_0^t \dd s \, \dd s' \,
-      e^{\mat{A}(t-s)} \,
-      \left[ \int_{-\infty}^{\infty} \frac{\dd\omega}{2\pi} \,
-        \mat{S}_{\vec{\eta}}(\omega) \, e^{i\omega(s-s')}
-      \right]  \,
-      e^{\transp{\mat{A}}(t-s')} \\
-    &= \int_{-\infty}^{\infty} \frac{\dd\omega}{2\pi} \,
-      \left[ \int_0^t \dd s \, e^{\mat{A}(t-s)} e^{i\omega s} \right] \,
-      \mat{S}_{\vec{\eta}}(\omega) \,
-      \left[ \int_0^t \dd s' \, e^{-i\omega s'} e^{\transp{\mat{A}}(t-s')} \right] \\
-    &= \int_{-\infty}^{\infty} \frac{\dd\omega}{2\pi} \,
-      \left[
-        e^{\mat{A}\,t} \int_0^t \dd s \, e^{(i\omega\,\mat{I} - \mat{A})\,s}
-      \right] \,
-      \mat{S}_{\vec{\eta}}(\omega) \,
-      \left[
-        e^{\transp{\mat{A}}\,t} \int_0^t \dd s' \, e^{(-i\omega\,\mat{I} - \transp{\mat{A}})\,s'}
-      \right]
-\end{align}
-We then define and use the finite-time transfer function
-\begin{align}
-    \mat{G}(\omega, t) &\equiv
-      e^{\mat{A}t} \int_0^t \dd s \, e^{(i\omega \, \mat{I} - \mat{A}) \, s} \\
-    &= e^{\mat{A}t} \int_0^t \dd s \, e^{\mat{H}^{-1}(\omega) \, s} \\
-    &= e^{\mat{A}t} \,
-      \left[
-          \mat{H}(\omega) \, (e^{(i\omega \, \mat{I} - \mat{A}) \, t} - \mat{I})
-      \right] \\
-    &= \mat{H}(\omega) \left( e^{i\omega t} \, \mat{I} - e^{\mat{A}t} \right)
-\end{align}
-so that the covariance matrix can be written as
-\begin{align}
-  \mat{\Sigma}(t) &= \int_{-\infty}^{\infty} \frac{\dd\omega}{2\pi} \,
-    \mat{G}(\omega, t) \,
-    \mat{S}_{\vec{\eta}}(\omega) \,
-    \mat{G}^\dagger(\omega, t) \quad . \label{eq:cov-soln}
-\end{align}
-One interpretation of this result is that the finite-time transfer function $\mat{G}$
-filters the input forcing power spectrum $\mat{S}_{\vec{\eta}}(\omega)$ to produce the
-resulting time-dependent covariance $\mat{\Sigma}(t)$.
-The poles of $\mat{G}(\omega, t)$ are inherited from $\mat{H}(\omega)$, which determine
-which frequencies in the forcing spectrum contribute most strongly to the covariance
-growth.
-In the case of the shearing sheet, this determines how perturbations drive secular
-growth in the relative separation and velocity of disrupted binaries.
-
-\subsubsection{Example: White noise forcing in the shearing sheet}
-
-When the forcing is isotropic white noise with a constant power spectrum, i.e.,
-\begin{align}
-  \mat{S}_{\vec{f}}(\omega) &= S_0 \, \mat{I} \\
-  \mat{R}_{\vec{f}}(\tau) &= S_0 \, \delta(\tau) \, \mat{I} \quad , \\
+  \mat{Q} &= S_0
+    \begin{pmatrix}
+      \mat{0} & \mat{0} \\
+      \mat{0} & \mat{I}
+    \end{pmatrix} \quad ,
 \end{align}
 where $S_0$ has units of $[\mathrm{acceleration}]^2 \times [\mathrm{time}]$ and can be
 interpreted as a diffusion coefficient in velocity space.
-The covariance matrix growth can be computed analytically from
-Equation~\ref{eq:cov-soln} using contour integration around the poles of the transfer
-function $\mat{H}(\omega)$.
-For the shearing sheet, the transfer function has a block-diagonal form,
-\begin{equation}
-  \mat{H}(\omega) =
-    \begin{pmatrix}
-        \mat{H}_{xy}(\omega) & \mat{0} \\
-        \mat{0} & \mat{H}_z(\omega)
-    \end{pmatrix}
-\end{equation}
-so the covariance matrix can be computed separately for the in-plane ($x$--$y$) and
-vertical ($z$) coordinates.
 
+We define
+\begin{equation}
+  \mat{K}(u) \equiv e^{\mat{A} u} \label{eq:Kik}
+\end{equation}
+as the matrix exponential, which can be interpreted as the impulse response (Green's
+function) of the system: the $(i,j)$ element $K_{ij}(u)$ gives the response of the
+$i$th component of $\vec{w}$ to a unit impulse in the $j$th component at time $u$
+earlier.
+Since $\mat{Q}$ is nonzero only for the velocity indices ($k, l \in \{3, \ldots, 6\}$),
+the position--position covariance elements simplify to sums of integrals of products of
+elements of $\mat{K}$; physically, each term represents the cumulative effect of
+velocity kicks filtered through the tidal dynamics.
+
+The eigenvalues of $\mat{A}$ determine the natural frequencies of the system, which
+for the shearing sheet are $\lambda = 0, 0, \pm i\kappa, \pm i\nu$
+(Section~\ref{sec:shearing-sheet}).
+These set the characteristic timescales of the impulse response $\mat{K}(u)$: the
+epicyclic and vertical modes produce oscillatory contributions at frequencies $\kappa$
+and $\nu$, while the double zero eigenvalue gives rise to the secular (shear-driven)
+growth that dominates the long-time behavior.
+
+Differentiating Equation~\ref{eq:lyapunov-integral}, the covariance satisfies the
+matrix ordinary differential equation
+\begin{equation}
+  \dot{\mat{\Sigma}} = \mat{A} \, \mat{\Sigma} + \mat{\Sigma} \, \transp{\mat{A}}
+    + \mat{Q} \quad , \label{eq:lyapunov-ode}
+\end{equation}
+with initial condition $\mat{\Sigma}(0) = \mat{0}$.
+This is the \emph{continuous Lyapunov equation}.
+For the shearing sheet, $\mat{A}$ is constant and the Lyapunov integral
+(Equation~\ref{eq:lyapunov-integral}) can be evaluated analytically by computing the
+matrix exponential $\mat{K}(u)$ explicitly.
+For arbitrary orbits with a time-dependent tidal tensor, $\mat{A}(t)$ varies along the
+orbit and the integral cannot be evaluated in closed form, but the Lyapunov ODE
+(Equation~\ref{eq:lyapunov-ode}) can be integrated numerically along any orbit (see
+Section~\ref{sec:numerical-lyapunov}).
+
+\subsubsection{Application to the shearing sheet} \label{sec:white-noise-shearing}
+
+Because $\mat{A}$ is block-diagonal between the in-plane ($x$--$y$) and vertical ($z$)
+blocks, the covariance matrix can be computed separately for each.
+
+\paragraph{Vertical block.}
 For the vertical block,
 \begin{equation}
   \mat{A}_z =
@@ -468,19 +818,11 @@ For the vertical block,
       -\nu^2 & 0
     \end{pmatrix} \quad ,
 \end{equation}
-where we use $T_{zz} = \nu^2$ and $\nu$ is the vertical frequency, so
-\begin{align}
-  \mat{H}_z(\omega) &= (i\omega \, \mat{I} - \mat{A}_z)^{-1} \\
-  &= \begin{pmatrix} i\omega & -1 \\ \nu^2 & i\omega \end{pmatrix}^{-1} \quad .
-  % &= \frac{1}{\nu^2 - \omega^2} \,
-  %   \begin{pmatrix}
-  %     i\omega & 1 \\
-  %     -\nu^2 & i\omega
-  %   \end{pmatrix} \quad .
-\end{align}
-Evaluating the integral in Equation~\ref{eq:cov-soln} via contour integration around the
-poles at $\omega = \pm \nu$, the solution for the vertical block of the covariance
-matrix is then
+the matrix exponential is
+$\mat{K}_z(u) = \bigl(\begin{smallmatrix} \cos\nu u & \nu^{-1}\sin\nu u \\
+-\nu\sin\nu u & \cos\nu u \end{smallmatrix}\bigr)$.
+Evaluating the Lyapunov integral (Equation~\ref{eq:lyapunov-integral}) with $Q_{22} =
+S_0$ (only the velocity component is forced), we obtain
 \begin{align}
   \mat{\Sigma}_z(t) =
     \frac{S_0}{2\nu^3}
@@ -496,12 +838,12 @@ stochastically-driven harmonic oscillator,
   \Sigma_{\delta_z \, \gamma_z} &\approx 0 \\
   \Sigma_{\gamma_z \, \gamma_z} &\approx \frac{S_0}{2 \, \nu^2} \, t \quad .
 \end{align}
-So, both the position--position and velocity--velocity covariances grow linearly with
-time.
-Compared to diffusion in free space, the variances grow slower with time because of the
-vertical oscillations (i.e., the $\frac{1}{\nu^2}$ factor).
+Both the position--position and velocity--velocity covariances grow linearly with time.
+Compared to diffusion in free space, the variances grow slower because the vertical
+oscillations redistribute energy between position and velocity
+(the $\frac{1}{\nu^2}$ factor).
 
-% TODO: state the answer here but point to the appendix for derivation
+\paragraph{In-plane block.}
 The in-plane block is more complicated because of the shear and Coriolis forces.
 For the in-plane $x$--$y$ block,
 \begin{equation}
@@ -511,130 +853,220 @@ For the in-plane $x$--$y$ block,
       0 & 0 & 0 & 1 \\
       4\,\Omega^2 - \kappa^2 & 0 & 0 & 2\Omega \\
       0 & 0 & -2\Omega & 0
-    \end{pmatrix} \label{eq:Axy-shearing}
+    \end{pmatrix} \quad , \label{eq:Axy-shearing}
 \end{equation}
-and the transfer function has poles at $\omega = 0, \pm\kappa$ and is given by
+with eigenvalues $\lambda = 0, 0, \pm i\kappa$.
+The double zero eigenvalue gives rise to secular growth from the shear, which dominates
+the long-time behavior.
+Using this drift matrix, we compute the matrix exponential $\mat{K}_{xy}(u) =
+e^{\mat{A}_{xy} u}$ explicitly.
+Since $\mat{Q}$ is nonzero only for $k, l \in \{3,4\}$ (the velocity indices), the
+position covariances reduce to integrals over products of the velocity-response columns
+of $\mat{K}$:
 \begin{align}
-  \mat{H}_{xy}(\omega) &=
-    (i\omega \, \mat{I} - \mat{A}_{xy})^{-1} \\
-  &=
+  \Sigma_{\delta_x \delta_x}(t) &=
+    S_0 \int_0^t \dd u \,
+      \left[ K_{13}^2(u) + K_{14}^2(u) \right] \label{eq:sigma-dxdx} \\
+  \Sigma_{\delta_y \delta_y}(t) &=
+    S_0 \int_0^t \dd u \,
+      \left[ K_{23}^2(u) + K_{24}^2(u) \right] \label{eq:sigma-dydy} \\
+  \Sigma_{\delta_x \delta_y}(t) &=
+    S_0 \int_0^t \dd u \,
+      \left[ K_{13}(u) \, K_{23}(u) + K_{14}(u) \, K_{24}(u) \right]
+      \quad . \label{eq:sigma-dxdy}
+\end{align}
+The variances $\Sigma_{\delta_x \delta_x}$ and $\Sigma_{\delta_y \delta_y}$ both include
+contributions from kicks in both velocity components, reflecting the fact that shear and
+Coriolis forces couple the $x$ and $y$ motions.
+
+The relevant columns of the matrix exponential (obtained by solving each column of the
+ODE $\dot{\mat{K}} = \mat{A} \mat{K}$ with unit initial conditions) are:
+\begin{equation}
+\mat{K}_{xy}(u) =
+  \begin{pmatrix}
+    \dots &
+      \frac{1}{\kappa}\sin(\kappa u) &
+      \frac{2\Omega}{\kappa^2}\left(1 - \cos(\kappa u)\right) \\
+    \dots &
+      \frac{2\Omega}{\kappa^2}\left(\cos(\kappa u) - 1\right) &
+      \left(1 - \frac{4\Omega^2}{\kappa^2}\right) u
+        + \frac{4\Omega^2}{\kappa^3}\sin(\kappa u) \\
+    \dots &
+      \cos(\kappa u) &
+      \frac{2\Omega}{\kappa}\sin(\kappa u) \\
+    \dots &
+      -\frac{2\Omega}{\kappa}\sin(\kappa u) &
+      1 - \frac{4\Omega^2}{\kappa^2}\left(1 - \cos(\kappa u)\right)
+  \end{pmatrix} \label{eq:Kxy}
+\end{equation}
+where we show only the third and fourth columns (response to $\gamma_x$ and $\gamma_y$
+kicks, respectively), as these are the only columns that enter the Lyapunov integral
+for velocity-only forcing.
+Note that $K_{24}(u)$ --- the $\delta_y$ response to a $\gamma_y$ impulse --- contains a
+term linear in $u$, reflecting the secular shear growth from the double zero eigenvalue.
+
+Substituting into Equations~\ref{eq:sigma-dxdx}--\ref{eq:sigma-dxdy} and evaluating the
+integrals, the late-time ($t \gg \kappa^{-1}$) behavior is
+\begin{align}
+  \Sigma_{\delta_x \delta_x}(t)
+    &\propto \frac{S_0}{2\kappa^2} \,
+      \left(1 + \frac{12\,\Omega^2}{\kappa^2}\right) \, t
+      \qquad \quad (t \gg \kappa^{-1}) \label{eq:sigma-dxdx-late}
+\end{align}
+and
+\begin{align}
+  \Sigma_{\delta_y \delta_y}(t)
+    &\propto S_0 \,
+      \left[
+        \frac{1}{3}\left(1 - \frac{4\,\Omega^2}{\kappa^2}\right)^2 \, t^3 +
+        \frac{2\,\Omega^2}{\kappa^4}
+          \left( 3 + \frac{4\Omega^2}{\kappa^2} \right) \, t
+      \right] \qquad (t \gg \kappa^{-1})
+      \quad . \label{eq:sigma-dydy-late}
+\end{align}
+The shear-direction variance $\Sigma_{\delta_y \delta_y}$ is dominated by the $t^3$
+term, arising from the secular shear mode: velocity noise is converted into a linearly
+growing position offset by the shear, and the integral of that squared offset grows as
+$t^3$.
+This result is consistent with \citet{Jiang:2009}, who obtained $\mathrm{Var}(y_g)
+\propto D_g \, t^3$ by solving the Fokker--Planck equation for the guiding-center
+separation of escaped binaries.
+The agreement is expected: for white-noise forcing of a linear system, both approaches
+yield a Gaussian distribution whose covariance satisfies the continuous Lyapunov
+equation.
+The transverse variance $\Sigma_{\delta_x \delta_x} \propto t$ grows only linearly,
+as in the vertical case, because the epicyclic oscillations prevent secular growth in
+$\delta_x$.
+The framework simultaneously provides all components of the covariance matrix ---
+including $\Sigma_{\delta_x \delta_x}$, the cross-covariance $\Sigma_{\delta_x
+\delta_y}$ (Equation~\ref{eq:sigma-dxdy}), and the position--velocity correlations ---
+from a single computation.
+
+\todo{Full exact expressions for the integrals (not just late-time asymptotics), and the
+cross-term $\Sigma_{\delta_x \delta_y}$.}
+
+
+\subsection{Colored noise via state augmentation} \label{sec:colored-noise}
+
+% NOTE (JT09 overlap): THIS SECTION IS THE KEY DIFFERENTIATOR. JT09 only considers
+% white noise (delta-correlated Gaussian kicks from an isotropic Maxwellian). Everything
+% here --- colored noise from GMCs/ISM, periodic forcing from the bar, subhalo
+% encounters with finite correlation times, anisotropic disk forcing --- is genuinely
+% new territory that JT09's framework cannot access without starting over.
+
+The white noise model assumes that perturbations are instantaneous and uncorrelated.
+In practice, gravitational encounters have finite duration: a passing star or molecular
+cloud exerts a correlated force over a crossing time $\tau_c$.
+A natural model for such forcing is the Ornstein--Uhlenbeck (OU) process, which has an
+exponential autocorrelation
+\begin{equation}
+  R_\xi(\tau) = D \, e^{-|\tau|/\tau_c}
+\end{equation}
+and a Lorentzian power spectral density $S_\xi(\omega) = 2 D \tau_c / (1 + \omega^2
+\tau_c^2)$.
+For this colored noise, the Lyapunov integral (Equation~\ref{eq:lyapunov-integral})
+does not directly apply because the forcing is not delta-correlated.
+
+Rather than working with the double time integral that arises for general stationary
+noise, we augment the state space to include the noise process itself.
+An OU process $\xi(t)$ satisfies
+\begin{equation}
+  \dot{\xi} = -\frac{\xi}{\tau_c} + \sqrt{\frac{2D}{\tau_c}} \, \eta(t) \quad ,
+  \label{eq:ou-process}
+\end{equation}
+where $\eta(t)$ is white noise.
+We define the augmented state
+$\tilde{\vec{w}} = \transp{(\vec{w}, \vec{\xi})}$, which satisfies
+\begin{equation}
+  \dot{\tilde{\vec{w}}} = \tilde{\mat{A}} \, \tilde{\vec{w}} + \tilde{\mat{B}} \,
+    \vec{\eta}(t) \quad ,
+\end{equation}
+with augmented drift matrix
+\begin{equation}
+  \tilde{\mat{A}} = \begin{pmatrix}
+    \mat{A} & \mat{B} \\
+    \mat{0} & -\frac{1}{\tau_c} \mat{I}
+  \end{pmatrix} \quad ,
+  \label{eq:augmented-drift}
+\end{equation}
+where $\mat{B}$ selects the forced components (velocity only, so $\mat{B} =
+\transp{(\mat{0}, \mat{I})}$), and
+\begin{equation}
+  \tilde{\mat{Q}} = \tilde{\mat{B}} \, \transp{\tilde{\mat{B}}} =
     \begin{pmatrix}
-      i\omega & 0 & -1 & 0 \\
-      0 & i\omega & 0 & -1 \\
-      \kappa^2 - 4\Omega^2 & 2\Omega & i\omega & 0 \\
-      -2\Omega & 0 & 0 & i\omega
-    \end{pmatrix}^{-1} \\
-  &= % For a flat rotation curve, \kappa^2 = 2 \Omega^2
-    \begin{pmatrix}
-      -i\omega^{3} & -2i\Omega\omega & -\omega^{2} & -2\Omega \\
-      2i\Omega\omega & -i\omega(\omega^{2}+2\Omega^{2}) & 2\Omega & -(\omega^{2}+2\Omega^{2}) \\
-      -2\Omega^{2}\omega^{2}-4\Omega^{2} & 2\Omega\omega^{2} & -i\omega^{3} & -2i\Omega\omega \\
-      -2\Omega\omega^{2} & -4\Omega^{2} & 2i\Omega\omega & -i\omega(\omega^{2}+2\Omega^{2})
-    \end{pmatrix} \\
-  &\times (\omega^{4}+2\Omega^{2}\omega^{2}+4\Omega^{2})^{-1} \\
-  % &=
-  % (\omega^{4}+\bigl(4\Omega^{2}-\kappa^{2}\bigr)\omega^{2}+4\Omega^{2})^{-1} \,
-  % \begin{pmatrix}  % Using the adjugate method to compute the inverse
-  %   -i\omega^{3} & -2i\Omega\omega & -\omega^{2} & -2\Omega \\[4pt]
-  %   2i\Omega\omega & i\omega(\kappa^{2}-4\Omega^{2}-\omega^{2}) & 2\Omega & \kappa^{2}-4\Omega^{2}-\omega^{2} \\[4pt]
-  %   \omega^{2}(\kappa^{2}-4\Omega^{2})-4\Omega^{2} & 2\Omega\omega^{2} & -i\omega^{3} & -2i\Omega\omega \\[4pt]
-  %   -2\Omega\omega^{2} & -4\Omega^{2} & 2i\Omega\omega & i\omega(\kappa^{2}-4\Omega^{2}-\omega^{2})
-  % \end{pmatrix}
-\end{align}
-The solution for the in-plane block of the covariance matrix is more complicated because
-of the double zero eigvenvalue of $\mat{A}_{xy}$.
-\begin{align}
-  \det(\mat{H}^{-1}) = \omega^2 (\omega^2 - \kappa^2)
-  % \mat{\Sigma}_{xy}(t) &=
-\end{align}
+      \mat{0} & \mat{0} \\
+      \mat{0} & \frac{2D}{\tau_c} \mat{I}
+    \end{pmatrix} \quad .
+\end{equation}
+The augmented system is now driven by white noise, so the standard Lyapunov integral
+applies:
+\begin{equation}
+  \tilde{\mat{\Sigma}}(t) = \int_0^t \dd u \,
+    e^{\tilde{\mat{A}} u} \, \tilde{\mat{Q}} \, e^{\transp{\tilde{\mat{A}}} u} \quad .
+  \label{eq:augmented-lyapunov}
+\end{equation}
+The physical covariance $\mat{\Sigma}(t)$ of $\vec{w}$ is the upper-left block of
+$\tilde{\mat{\Sigma}}(t)$.
+In the limit $\tau_c \to 0$ with $D \, \tau_c = S_0/2$ held fixed, the OU process
+approaches white noise and we recover the results of
+Section~\ref{sec:white-noise-shearing}.
+
+\todo{Explicit results for the in-plane shearing sheet with OU forcing: how do the
+$t^3$ and $t$ scalings change with $\tau_c$? Transition from white-noise regime
+($\tau_c \ll \kappa^{-1}$) to quasi-static regime ($\tau_c \gg \kappa^{-1}$).}
 
 
-In the absence of the tidal dynamics (i.e., $\mat{A} = \mat{0}$), the velocity variance
-would grow as $\mean{|\vec{\gamma}|^2} \propto S_0 \, t$, as in the case of Brownian
-motion \citep[e.g.,][]{Binney:2008}.
+\subsection{Numerical covariance integration for arbitrary orbits}
+\label{sec:numerical-lyapunov}
+
+The analytic results above assume constant $\mat{A}$ (i.e., a circular barycenter orbit
+in the shearing sheet).
+For eccentric disk orbits or halo orbits, the tidal tensor $\mat{T}(t)$ varies along
+the barycenter trajectory, making $\mat{A}(t)$ time-dependent.
+In this case, the matrix exponential solution no longer applies, but the Lyapunov ODE
+(Equation~\ref{eq:lyapunov-ode}) generalizes naturally:
+\begin{equation}
+  \dot{\mat{\Sigma}} = \mat{A}(t) \, \mat{\Sigma} + \mat{\Sigma} \, \transp{\mat{A}}(t)
+    + \mat{Q}(t) \quad , \label{eq:lyapunov-ode-general}
+\end{equation}
+where both the drift matrix $\mat{A}(t)$ and the noise covariance $\mat{Q}(t)$ can vary
+along the orbit.
+This is a matrix ODE that can be integrated numerically alongside the barycenter orbit,
+using the instantaneous tidal tensor (computed, e.g., from the second derivatives of
+the Galactic potential) at each timestep.
+
+For colored noise, the same state augmentation technique
+(Section~\ref{sec:colored-noise}) applies: one augments $\mat{A}(t)$ with the OU decay
+terms and integrates the augmented Lyapunov ODE.
+
+This numerical approach retains the key advantage of the Lyapunov framework --- it
+provides the full covariance matrix at each timestep --- while relaxing the assumption
+of a constant tidal field.
+We use this approach in Section~\ref{sec:results-halo} to compute covariance evolution
+for disrupted binaries on eccentric and halo orbits.
+
+\todo{Implementation details: timestep considerations, validation against shearing
+sheet analytics, computational cost.}
 
 
-
-% New scope:
-% - Use the transfer function framework to predict the covariance matrix of relative
-%   velocity as a function of relative separation as a function of time since disruption.
-% - Run simulations of ensembles of disrupted binaries in the shearing sheet with
-%   stochastic velocity kicks with different power spectra, transform to relative
-%   coordinates
-
-
-\section{Other forcing spectra}
+\subsection{Other forcing models} \label{sec:other-forcing}
 
 \todo{
-  How different PSDs (white, colored, periodic) affect the growth of position-position,
-  velocity-velocity, and position-velocity covariances
+  Anisotropic forcing (non-scalar $\mat{Q}$), periodic forcing from the Galactic bar,
+  and how different forcing models affect the covariance morphology.
 }
 
 
-\section{Path to observables}
+\section{Results}
+\label{sec:results}
 
-\todo{
-  Physical interpretation: the covariances encode information about the tidal tensor and
-  the noise.
-}
-
-Then transition to a path toward measuring these things from observables. Introduce
-binary-centric coordinates.
-
-\subsection{Binary-centric coordinates} \label{sec:binary-coords}
-
-Generic orbits in the Galaxy are not circular, so the barycenter of a typical disrupted
-binary will follow an eccentric orbit with a time-varying tidal field.
-A natural generalization of the shearing sheet for arbitrary orbits is to work in frame
-defined by the instantaneous position and velocity of the barycenter.
-That is, we define an instantaneous coordinate system $(\hat{e}_1, \hat{e}_2,
-\hat{e}_3)$ using the barycentric velocity $\vec{v}_{\mathrm{bary}}$ and the
-Galactocentric position $\vec{x}_{\mathrm{bary}}$ such that
-\begin{align}
-  \hat{e}_2 &= \frac{\vec{v}_{\mathrm{bary}}}{|\vec{v}_{\mathrm{bary}}|}, \\
-  \hat{r}   &= \frac{\vec{x}_{\mathrm{bary}}}{|\vec{x}_{\mathrm{bary}}|}, \\
-  \hat{e}_3 &= \frac{\hat{r} \times \hat{e}_2}{|\hat{r} \times \hat{e}_2|}, \\
-  \hat{e}_1 &= \hat{e}_2 \times \hat{e}_3.
-\end{align}
-so $\hat{e}_2$ points along the direction of motion of the barycenter, $\hat{e}_3$ is
-perpendicular to both the velocity and the Galactocentric radius vector, and $\hat{e}_1$
-completes the right-handed system; We refer to this as the ``binary-centric'' frame.
-For a circular orbit in the disk midplane, these basis vectors are equivalent to the
-$(\hat{x}, \hat{y}, \hat{z})$ directions of the shearing sheet.
-
-This frame is defined purely from the binary's kinematics, meaning it is applicable to
-any barycenter orbit without working in a global coordinate system.
-In these coordinates, the shear acts primarily along $\hat{e}_2$, analogous to the
-shearing sheet case where the shear acts along the $y$-direction.
-Distributions of $(\delta_1, \delta_2)$ or $(\delta_1, \delta_3)$ (i.e., the relative
-separation projected into the binary-centric frame) for an ensemble of disrupted
-binaries are expected to elongate along $\hat{e}_2$ due to shear, and the correlation
-between $\gamma_i$ and $\delta_j$ encodes information about the tidal tensor $T_{ij}$
-projected onto this basis.
-
-\todo{
-  Should we write out the equations of motion in this frame? The time-dependent tidal
-  field means that A is time-dependent, so we can't use the transfer function formalism
-  directly. But we can still simulate ensembles of orbits in this frame and compute
-  covariances. Should we go any further with this? If we assume the time dependence of
-  T(t) is sinusoidal, does that help?
-}
-
-\todo{
-  Comoving star production assumption, initial conditions, etc. - path to predict
-  observables.
-}
-
-\section{Simulations}
+\subsection{Disk Orbits (shearing sheet)}
+\label{sec:results-disk}
 
 \todo{
   Shearing sheet with different forcing models (white noise, colored noise, periodic?).
   Physically, want to consider: white noise, anisotropic passing stars, ISM structure,
   dark matter subhalos, bar forcing?
-}
-
-\todo{
-  Spherical potential (halo orbits) with same forcing models
 }
 
 Compare simulated $\mat{\Sigma}(t)$ projected into binary-centric coordinates to
@@ -644,6 +1076,13 @@ Will probably need to assume a distribution of formation times (constant for now
 to compute the population-level covariance by integrating over formation times? Some of
 the covariances explode with time, so need to be careful to bound appropriately.
 
+\subsection{Halo Orbits}
+\label{sec:results-halo}
+
+\todo{
+  Spherical potential (halo orbits) with same forcing models
+}
+
 Probably out of scope for this paper, but could do spherical potential with tidal field
 parameters more like a dwarf galaxy. There the observable would be pos-pos or rv-rv
 correlation functions? Is that possible in this framework? Compare to Penarrubia.
@@ -652,8 +1091,13 @@ correlation functions? Is that possible in this framework? Compare to Penarrubia
 \section{Discussion}
 \label{sec:discussion}
 
+% Qualitative data comparison / connection. Predicted distribution for solar-neighborhood parameters, compare to comoving pairs. Visual comparison.
+
 \begin{itemize}
   \item Connection to linear response theory (Weinberg et al.)
+  \item Relationship to Jiang \& Tremaine (2009): the Lyapunov integral framework
+  recovers their white-noise $t^3$ result as a special case of the full 6D covariance,
+  and extends to colored/anisotropic forcing and non-circular orbits
   \item What can be inferred about the tidal tensor $\mat{T}$ from observed covariances?
   \item What can be inferred about the forcing environment (GMCs, bar, subhalos) from
   the shape of $\mat{\Sigma}(t)$?
@@ -665,32 +1109,26 @@ correlation functions? Is that possible in this framework? Compare to Penarrubia
 
 The framework we have developed is an application of linear response theory to the
 internal dynamics of wide binaries.
-The transfer function $H(\omega)$ plays the role of a ``susceptibility,'' with poles at
-the natural frequencies of the system.
-Here, the natural frequencies of the system (i.e., the disrupted binary) are simply the
-eigenvalues of the tidal tensor, which determine the characteristic frequencies of
-oscillation or exponential growth of the relative separation.
-In this way, this formalism is analogous to the response theory developed for stellar
-systems \citep[e.g.,][]{Weinberg:1989, Hamilton?, Tremaine?}.
-Perturbations from the noise couple most strongly to orbits that resonate with the
-forcing frequency.
+The matrix exponential $\mat{K}(u) = e^{\mat{A} u}$ plays the role of a Green's
+function or impulse response, and its structure is set by the eigenvalues of $\mat{A}$
+--- the natural frequencies of the tidal dynamics.
+In the frequency domain, one can equivalently define the transfer function
+$\mat{H}(\omega) = (i\omega \mat{I} - \mat{A})^{-1}$, whose poles at
+$\omega = 0, \pm\kappa, \pm\nu$ play the role of a ``susceptibility'': forcing at
+frequencies near these natural frequencies couples most efficiently to the system
+\citep[e.g.,][]{Yavetz:2025}.
+In this way, the formalism is analogous to the response theory developed for stellar
+systems \citep[e.g.,][]{Weinberg:1989, Hamilton?, Tremaine?}, though applied to the
+much simpler problem of a single disrupted pair rather than a collective distribution
+function.
 \todo{more to say?}
 
-%--------------------------------------------------------------------
+
 \section{Summary and Conclusions}
 \label{sec:summary}
 
 \todo{Write this.}
 
-%--------------------------------------------------------------------
-% \appendix
-
-% \section{TODO name}
-% \label{apx:name}
-
-% \todo{Write this.}
-
-% ====================================================================================
 
 \begin{acknowledgments}
 \todo{Write this.}
@@ -737,194 +1175,33 @@ associated code was developed using GitHub copilot as an assistant.
 
 \appendix
 
-\section{Derivation of the covariance matrix using the Lyapunov integral}
-\label{apx:lyapunov}
+\section{Detailed matrix exponential derivation}
+\label{apx:matrix-exp}
 
-For a linear stochastic differential equation of the form
-\begin{equation}
-  \dot{\vec{w}} = \mat{A} \, \vec{w} + \vec{\eta}(t) \quad ,
-\end{equation}
-where $\vec{\eta}(t)$ is a zero-mean white noise process with covariance
-\begin{equation}
-  \mean{\vec{\eta}(t) \, \transp{\vec{\eta}}(t')} = \mat{Q} \, \delta(t - t') \quad ,
-\end{equation}
-the solution with initial condition $\vec{w}(0) = \vec{0}$ is
-\begin{equation}
-  \vec{w}(t) = \int_0^t e^{\mat{A}(t-s)} \vec{\eta}(s) \, \dd s \quad .
-\end{equation}
-The covariance matrix $\mat{\Sigma}(t) = \mean{\vec{w}(t) \, \transp{\vec{w}}(t)}$ is
-then (following Equation~\ref{eq:TODO})
+The matrix exponential $\mat{K}_{xy}(u) = e^{\mat{A}_{xy} u}$
+(Equation~\ref{eq:Kxy}) is obtained by solving the ODE $\dot{\mat{K}} = \mat{A}_{xy}
+\mat{K}$ with initial condition $\mat{K}(0) = \mat{I}$.
+Each column of $\mat{K}$ evolves independently: column $j$ is the solution to
+$\dot{\vec{w}} = \mat{A}_{xy} \vec{w}$ with initial condition $\vec{w}(0) =
+\vec{e}_j$.
+For columns 3 and 4 (the velocity responses), the solutions are:
+
+\emph{Column 3} (impulse in $\gamma_x$, initial condition $(0, 0, 1, 0)$):
 \begin{align}
-  \mat{\Sigma}(t)
-  % &= \mean{
-  %     \int_0^t \dd s \, e^{\mat{A}(t-s)} \vec{\eta}(s) \,
-  %     \int_0^t \dd s' \, \transp{\vec{\eta}}(s') \, e^{\transp{\mat{A}}(t-s')}} \\
-  % &= \int_0^t \int_0^t \dd s \, \dd s' \,
-  %   e^{\mat{A}(t-s)} \, \mean{\vec{\eta}(s) \, \transp{\vec{\eta}}(s')} \,
-  %   e^{\transp{\mat{A}}(t-s')} \\
-  &= \int_0^t \int_0^t \dd s \, \dd s' \,
-    e^{\mat{A}(t-s)} \,
-    \mat{Q} \, \delta(s - s') \,
-    e^{\transp{\mat{A}}(t-s')} \\
-  &= \int_0^t \dd s \, e^{\mat{A}(t-s)} \, \mat{Q} \, e^{\transp{\mat{A}}(t-s)}
-    \label{eq:lyapunov-integral} \\
-  &= \int_0^t \dd u \, e^{\mat{A} u} \, \mat{Q} \, e^{\transp{\mat{A}} u}
-    \quad . \label{eq:lyapunov-integral-u}
-\end{align}
-where between the last two lines, we perform a change of variables $u = t - s$.
-This is the \emph{Lyapunov integral} for the time-dependent covariance of a
-stochastically-forced linear system.
-
-\subsection{Application to the shearing sheet}
-
-For the in-plane dynamics, the state vector is $\vec{w} = \transp{(\delta_x, \delta_y,
-\gamma_x, \gamma_y)}$ (Equations~\ref{eq:delta}--\ref{eq:gamma}) and the white noise
-covariance matrix is
-\begin{equation}
-  \mat{Q} = S_0 \begin{pmatrix}
-    \mat{0} & \mat{0} \\
-    \mat{0} & \mat{I}
-  \end{pmatrix} \quad ,
-\end{equation}
-reflecting that the white noise forcing acts only on the velocity components ($\gamma_x,
-\gamma_y$).
-The $(i,j)$ element of the covariance matrix is
-\begin{align}
-  \Sigma_{ij}(t) &= \int_0^t \dd u \, \left[ e^{\mat{A} u} \, \mat{Q} \,
-    e^{\transp{\mat{A}} u} \right]_{ij} \\
-  &= \int_0^t \dd u \,
-  K_{ik}(u) \, Q_{kl} \, K_{jl}(u)  \quad ,
-\end{align}
-where we define
-\begin{equation}
-  K_{ik}(u) \equiv [e^{\mat{A} u}]_{ik} \label{eq:Kik}
-\end{equation}
-as the $(i,k)$ element of the matrix exponential and we have adopted the summation
-convention.
-Since $\mat{Q}$ is nonzero only for $k, l \in \{3,4\}$ (i.e., the velocity indices),
-this simplifies to
-\begin{equation}
-  \Sigma_{ij}(t) =
-    S_0 \int_0^t \dd u \,
-      \left[ K_{i3}(u) \, K_{j3}(u) +
-      K_{i4}(u) \, K_{j4}(u) \right] \quad . \label{eq:sigma-ij-general}
-\end{equation}
-
-We are interested in the difference of the behavior of the relative position components
-$\delta_x$ and $\delta_y$, so we focus on the $\Sigma_{11} = \Sigma_{\delta_x\delta_x}$,
-$\Sigma_{22} = \Sigma_{\delta_y\delta_y}$, and $\Sigma_{12} = \Sigma_{\delta_x\delta_y}$
-components.
-These expressions are given by
-\begin{align}
-  \Sigma_{\delta_x \delta_x}(t) &=
-    S_0 \int_0^t \dd u \,
-      \left[ K_{13}^2(u) + K_{14}^2(u) \right] \label{eq:sigma-dxdx} \\
-  \Sigma_{\delta_y \delta_y}(t) &=
-    S_0 \int_0^t \dd u \,
-      \left[ K_{23}^2(u) + K_{24}^2(u) \right] \label{eq:sigma-dydy} \\
-  \Sigma_{\delta_x \delta_y}(t) &=
-    S_0 \int_0^t \dd u \,
-      \left[ K_{13}(u) \, K_{23}(u) + K_{14}(u) \, K_{24}(u) \right]
-      \quad . \label{eq:sigma-dxdy}
-\end{align}
-Physically, the $K$ terms resulting from the matrix exponential in Equation~\ref{eq:Kik}
-can be interpreted as encapsulating the response to impulsive velocity kicks.
-% TODO: audit above - mention Green's functions?
-That is, $K_{ij}(u)$ is the response of the $i$th component of $\vec{w}$ to an impulse
-in the $j$th component at time $u$ earlier, so a term like $K_{13}(u)$ is the response
-of the position $\delta_x$ to an impulse in the velocity $\gamma_x$ at time $u$ earlier.
-Looking at Equations~\ref{eq:sigma-dxdx}--\ref{eq:sigma-dydy}, the variances
-$\Sigma_{\delta_x \delta_x}$ and $\Sigma_{\delta_y \delta_y}$ both include contributions
-from kicks in both velocity components, reflecting the fact that the shear and Coriolis
-forces couple the $x$ and $y$ motions.
-
-Using the shearing sheet drift matrix $\mat{A}_{xy}$ from
-Equation~\ref{eq:Axy-shearing}, we can compute the matrix exponential $\mat{K} =
-e^{\mat{A} \, t}$ explicitly.
-% Skipping the details of the derivation, which involve solving each column of the ODE
-% $\dot{\mat{K}} = \mat{A} \mat{K}$ separately...
-% Each column of $\mat{K}$ evolves independently. Column j of $\mat{K}$ is the solution
-% to $\dot{\vec{w}} = \mat{A} \vec{w}$ with initial condition $\vec{w}(0) = \vec{e}_j$.
-% \begin{align}
-%   \dot{\delta}_x &= \gamma_x \\
-%   \dot{\delta}_y &= \gamma_y \\
-%   \dot{\gamma}_x &= (4\Omega^2 - \kappa^2) \, \delta_x + 2\Omega \, \gamma_y \\
-%   \dot{\gamma}_y &= -2\Omega \, \gamma_x
-% \end{align}
-% Solution for (0, 0, 1, 0) is:
-% \begin{align}
-%   \delta_x(t) &= \frac{1}{\kappa}\sin(\kappa t) \\
-%   \delta_y(t) &= \frac{2\Omega}{\kappa^2}\left(\cos(\kappa t) - 1\right) \\
-%   \gamma_x(t) &= \cos(\kappa t) \\
-%   \gamma_y(t) &= -\frac{2\Omega}{\kappa}\sin(\kappa t)
-% \end{align}
-% Solution for (0, 0, 0, 1) is:
-% \begin{align}
-%   \delta_x(t) &= \frac{2\Omega}{\kappa^2}\left(1 - \cos(\kappa t)\right) \\
-%   \delta_y(t) &= \left(1 - \frac{4\Omega^2}{\kappa^2}\right)t + \frac{4\Omega^2}{\kappa^3}\sin(\kappa t) \\
-%   \gamma_x(t) &= \frac{2\Omega}{\kappa}\sin(\kappa t) \\
-%   \gamma_y(t) &= 1 - \frac{4\Omega^2}{\kappa^2}\left(1 - \cos(\kappa t)\right)
-% \end{align}
-
-\begin{equation}
-\mat{K}(t) =
-  \begin{pmatrix}
-    \dots &
-      \frac{1}{\kappa}\sin(\kappa t) &
-      \frac{2\Omega}{\kappa^2}\left(1 - \cos(\kappa t)\right) \\
-    \dots &
-      \frac{2\Omega}{\kappa^2}\left(\cos(\kappa t) - 1\right) &
-      \left(1 - \frac{4\Omega^2}{\kappa^2}\right) \, t
-        + \frac{4\Omega^2}{\kappa^3}\sin(\kappa t) \\
-    \dots &
-      \cos(\kappa t) &
-      \frac{2\Omega}{\kappa}\sin(\kappa t) \\
-    \dots &
-      -\frac{2\Omega}{\kappa}\sin(\kappa t) &
-      1 - \frac{4\Omega^2}{\kappa^2}\left(1 - \cos(\kappa t)\right)
-  \end{pmatrix}
-\end{equation}
-
-Therefore,
-\begin{align}
-  \Sigma_{\delta_x \delta_x}(t)
-    &= S_0 \int_0^t \dd u \,
-      \left[
-        \left( \frac{1}{\kappa}\sin(\kappa \, u) \right)^2 +
-        \left( \frac{2\Omega}{\kappa^2}\left(1 - \cos(\kappa \, u)\right) \right)^2
-      \right] \\
-    &= S_0 \int_0^t \dd u \,
-      \left[
-        \frac{1}{\kappa^2}\sin^2(\kappa \, u) +
-        \frac{4\Omega^2}{\kappa^4} \,
-        \left(1 - 2\cos(\kappa \, u) + \cos^2(\kappa \, u)\right)
-      \right] \\
-    &\propto \frac{S_0}{2\kappa^2} \,
-      \left(1 + \frac{12\,\Omega^2}{\kappa^2}\right) \, t \qquad t \gg \kappa^{-1}
-\end{align}
-and
-\begin{align}
-  \Sigma_{\delta_y \delta_y}(t)
-    &= S_0 \int_0^t \dd u \,
-      \left[
-        \left( \frac{2\Omega}{\kappa^2}\left(\cos(\kappa \, u) - 1\right) \right)^2 +
-        \left(
-          \left(1 - \frac{4\Omega^2}{\kappa^2}\right) \, u
-          + \frac{4\Omega^2}{\kappa^3}\sin(\kappa \, u)
-        \right)^2
-      \right] \\
-    &\propto S_0 \,
-      \left[
-        \frac{1}{3}\left(1 - \frac{4\,\Omega^2}{\kappa^2}\right)^2 \, t^3 +
-        \frac{2\,\Omega^2}{\kappa^4} \left( 3 + \frac{4\Omega^2}{\kappa^2} \right) \, t
-      \right]
+  \delta_x(u) &= \frac{1}{\kappa}\sin(\kappa u) \quad , &
+  \delta_y(u) &= \frac{2\Omega}{\kappa^2}\left(\cos(\kappa u) - 1\right) \quad , \\
+  \gamma_x(u) &= \cos(\kappa u) \quad , &
+  \gamma_y(u) &= -\frac{2\Omega}{\kappa}\sin(\kappa u) \quad .
 \end{align}
 
-TODO: cross-term, and position-velocity cross terms
-
-In the absence of noise,
-The physical interpretation is that velocity noise ($\gamma_x$, $\gamma_y$) converts to
-position displacement ($\delta_x$, $\delta_y$) through the shear.
+\emph{Column 4} (impulse in $\gamma_y$, initial condition $(0, 0, 0, 1)$):
+\begin{align}
+  \delta_x(u) &= \frac{2\Omega}{\kappa^2}\left(1 - \cos(\kappa u)\right) \quad , &
+  \delta_y(u) &= \left(1 - \frac{4\Omega^2}{\kappa^2}\right) u
+    + \frac{4\Omega^2}{\kappa^3}\sin(\kappa u) \quad , \\
+  \gamma_x(u) &= \frac{2\Omega}{\kappa}\sin(\kappa u) \quad , &
+  \gamma_y(u) &= 1 - \frac{4\Omega^2}{\kappa^2}\left(1 - \cos(\kappa u)\right) \quad .
+\end{align}
 
 
 \bibliography{refs}{}
