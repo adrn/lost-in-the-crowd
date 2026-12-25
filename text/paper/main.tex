@@ -1,0 +1,994 @@
+% Descoped draft. The old theory-paper draft lives in ../paper1/main.tex and its
+% content has been distilled into ../notes/*.tex.
+
+\documentclass[modern]{aastex701}
+
+\shorttitle{Lost in the Crowd}
+\shortauthors{Price-Whelan et al.}
+
+\usepackage{preamble-adrn}
+
+\begin{document}
+
+\title{
+  Lost in the Crowd: \\
+  Using disrupted wide binaries and comoving stars to constrain Galactic orbital diffusion
+}
+
+\author[orcid=0000-0003-0872-7098]{Adrian M. Price-Whelan}
+\email{aprice-whelan@flatironinstitute.org}
+\affiliation{
+  Center for Computational Astrophysics, Flatiron Institute,
+  162 Fifth Ave, New York, NY 10010, USA
+}
+
+\author{others}
+\email{tbd}
+\affiliation{
+  tbd
+}
+
+
+\begin{abstract}
+  \todo{tbd}
+% (1) the binary-centric representation of comoving-pair kinematics; (2) forward model
+% and search in Gaia DR4; (3) contamination (chance alignments); (4) empirical
+% measurement of the diffusion rate.
+\end{abstract}
+
+
+\section{Introduction}
+\label{sec:intro}
+
+\todo{Write this}
+
+% P1:
+% - TODO: how to start introduction? Something high level, but not sure about framing.
+%   Something about learning about perturber populations from gravitational noise. Frame
+%   with ISM, dark matter subhalos (and mention stellar streams), black holes/MACHOs for
+%   historical perspective.
+% - To measure noise, want to measure differential properties of orbits - would want to
+%   do experiment: if we start many tracers with similar orbits, do they evolve as we
+%   expect from phase mixing or something more? Helmi & White connection.
+
+% P2:
+% - What are wide binary stars
+% - Wide binaries are very sensitive tracers of gravity, galactic tide, and perturbers
+%   (dark matter subhalos - Penarrubia and passing stars)
+% - Brief summary of what we've learned from Gaia work on wide binaries.
+
+% - What are comoving stars - stars with similar velocity. Some are wide binaries, some
+%   are disrupted wide binaries, stellar associations, disrupted open clusters, etc.
+
+% P3:
+% - ??
+
+Comoving pairs and disrupted wide binaries; Jiang \& Tremaine (shear-direction variance
+$\propto t^3$, secondary peak at 100--300 pc); Yavetz et al.\ (bar resonances); existing
+Gaia wide binary and comoving catalogs.
+However, searches use scalar cuts in separation and velocity difference, which ignore
+the strongly anisotropic, orbit-dependent structure of disrupted pairs.
+This paper: coordinate representation, forward model, search, contamination
+quantification, diffusion rate.
+Relevant papers: Oh 2017, Kamdar 2019, El-Badry 2021.
+% This paper: from bound binaries out to $\sim 100$ pc.
+
+
+\section{Binary-centric representation of comoving-pair kinematics}
+\label{sec:representation}
+
+\todo{
+  Figure~1 (schematic): barycenter orbit in the Galaxy with the $(\hat{e}_1,
+  \hat{e}_2, \hat{e}_3)$ frame drawn at a few points, plus a cartoon of a disrupted pair
+  spreading along $\hat{e}_2$.
+}
+
+\subsection{Linearized relative motion}
+\label{sec:linear}
+
+We consider a pair of gravitationally unbound stars at positions $\vec{x}_1$ and
+$\vec{x}_2$, with velocities $\vec{v}_1$ and $\vec{v}_2$, orbiting separately as test
+particles in the Galactic gravitational potential $\Phi(\vec{x})$.
+We define the relative position, relative velocity, and barycenter position as
+\begin{align}
+  \vec{\delta} &= \vec{x}_1 - \vec{x}_2 \\
+  \vec{\gamma} &= \vec{v}_1 - \vec{v}_2 \\
+  \vec{x}_\mathrm{bary} &= \frac{m_1 \, \vec{x}_1 + m_2 \, \vec{x}_2}{m_1 + m_2}
+  \quad .
+\end{align}
+When $|\vec{\delta}|$ is small compared to the scale over which $\Phi$ varies, the
+relative acceleration is (to leading order)
+\begin{equation}
+  \ddot{\vec{\delta}} \approx -\mat{T} \cdot \vec{\delta} \quad , \qquad
+  T_{ij} \equiv
+    \frac{\partial^2 \Phi}{\partial x_i \partial x_j}
+    \bigg|_{\vec{x} = \vec{x}_{\mathrm{bary}}} \quad ,
+\end{equation}
+where $\mat{T}$ is the tidal tensor at the barycenter of the two stars.
+The tidal tensor is symmetric and its eigenvalues and eigenvectors indicate the
+principal directions of tidal compression and expansion at the location of the binary's
+barycenter \citep[e.g.,][]{Binney:2008}.
+The trace of the tidal tensor is related to the local mass density via Poisson's
+equation,
+\begin{equation}
+  \mathrm{Tr}(\mat{T}) = \nabla^2 \Phi =
+    4 \pi \, G \, \rho(\vec{x}_{\mathrm{bary}}) \quad ,
+\end{equation}
+so in regions of low density (e.g., far from the Galactic plane) the tidal tensor is
+approximately traceless.
+
+This linearized approximation of the equations of motion for relative position and
+velocity is valid as long as the separation $|\vec{\delta}|$ is small compared to the
+relevant scales of $\Phi$.
+For a pair of stars orbiting in the Galactic disk, the smallest relevant scale is the
+vertical scale height of the disk, which is around a few hundred parsecs \citep{TODO}.
+In the stellar halo, the relevant scale is the scale radius of the dark matter halo,
+which is significantly larger (of order 10 kpc; \citealt{TODO}).
+So, for pairs with separations up to $\approx 10^1$--$10^2~\unit{\parsec}$ in the disk,
+and $\approx 10^2$--$10^3~\unit{\parsec}$ in the halo, this linearized approximation
+should be accurate.
+
+% TODO (structure): the general rotating-frame EOM below was moved here from the
+% shearing-sheet subsection, since it is not specific to the sheet.
+A general way of writing the equations of motion for the relative separation in any
+time-dependent reference frame can instead be written
+\begin{align}
+  \vec{\ddot{\delta}} &\approx
+    \underbrace{-\mat{T} \cdot \vec{\delta}}_{\vec{a}_{\mathrm{tidal}}}
+    \underbrace{- 2 \, \vec{\Omega} \times \vec{\gamma}  % coriolis
+    - \vec{\Omega} \times (\vec{\Omega} \times \vec{\delta})  % centrifugal
+    - \dot{\vec{\Omega}} \times \vec{\delta}}_{\vec{a}_{\mathrm{frame}}}  % euler
+    \label{eq:eom-timedep}
+\end{align}
+where the frame acceleration terms are the fictitious forces.
+
+\todo{Structure: Hamiltonian structure of the general linear system; forward reference
+  to stochastic forcing (Section~\ref{sec:stochastic-forcing}).}
+
+
+\subsection{The shearing sheet limit}
+\label{sec:shearing-sheet}
+
+In general, the tidal tensor is time-dependent in that it depends on the barycenter
+position, and the barycenter itself orbits within the Galaxy.
+A common simplification for studying the dynamics of pairs or ensembles of stars in this
+framework is to work in the ``shearing sheet'' \citep[e.g.,][]{TODO, Oort}.
+In this approximation, one works in a local Cartesian frame that co-rotates with the
+Galaxy at a fixed radius, assuming that the barycenter of the pair of stars is on
+a circular orbit.
+The tidal tensor is then constant and diagonal, but the equations of motion include
+additional fictitious forces because of the rotating reference frame.
+This approximation is mainly valid for stars in the Galactic disk with small
+eccentricities and vertical excursions, and has a long history of use in studies of disk
+dynamics and stability \citep[e.g.,][]{TODO}. %Toomre:1964, Goldreich:1965, Julian:1966, Binney:2008, others?
+
+For a barycenter on a circular orbit, in a frame corotating at $\Omega$ with $x$
+radially outward, $y$ along the rotation, and $z$ vertical, the relative motion is given
+by solving
+\begin{align}
+  \begin{pmatrix}
+    \ddot{\delta}_x \\ \ddot{\delta}_y \\ \ddot{\delta}_z
+  \end{pmatrix} &=
+  \begin{pmatrix}
+    (4\,\Omega^2 - \kappa^2) \, \delta_x + 2 \, \Omega \, \dot{\delta}_y\\
+    - 2 \, \Omega \, \dot{\delta}_x\\
+    - \nu^2 \, \delta_z
+  \end{pmatrix}
+  \label{eq:ss-oort}
+\end{align}
+\citep[e.g.,][]{Binney:2008}.
+That is, the vertical motion is a harmonic oscillator with frequency $\nu$, and the
+in-plane motion has both radial oscillations with frequency $\kappa$ and shear (if the
+two stars orbit at slightly different radii, so $\delta_x > 0$, their azimuthal
+frequencies are different, which leads to a linearly growing azimuthal separation
+$\delta_y$).
+This is a well-known result that relates to the Oort constants and \todo{...}.
+
+% TODO (structure): "approximation above" now refers back to
+% Equation~\ref{eq:eom-timedep} in Section~\ref{sec:linear}.
+In the shearing sheet approximation above, the rotation vector $\vec{\Omega}$ is
+constant,
+$\vec{\Omega} = \transp{\begin{pmatrix}
+  0 & 0 & \Omega
+\end{pmatrix}}$
+so the equations of motion can be written as
+\begin{align}
+  \begin{pmatrix}
+    \ddot{\delta}_x \\ \ddot{\delta}_y \\ \ddot{\delta}_z
+  \end{pmatrix} &=
+    \begin{pmatrix}
+      (\Omega^2 - T_{xx}) \, \delta_x + 2 \, \Omega \, \dot{\delta}_y\\
+      (\Omega^2 - T_{yy}) \, \delta_y - 2 \, \Omega \, \dot{\delta}_x\\
+      - T_{zz} \, \delta_z
+    \end{pmatrix} \quad ,
+\end{align}
+and this is equivalent to the representation in Equation~\ref{eq:ss-oort} if we define
+$\kappa^2 = T_{xx} + 3\,\Omega^2$ and $\nu^2 = T_{zz}$ \citep[e.g.,][]{Binney:2008}.
+% TODO: axisymmetric potential => T_yy = Omega^2 in the corotating frame, so
+% T-tilde_yy = 0: no restoring force along y -> zero eigenvalue (the shear mode).
+\todo{What about $T_{yy}$?}
+
+% TODO: but this is still tied to shearing sheet - can we make it more general with
+% possibly time-dependent Omega?
+% TODO: point out limit where Omega is constant and (0, 0, Omega), but then state that
+% it's simpler to work in action-angle coordinates. We can look at var(∆J) as a function
+% of ∆theta (as a proxy for time since disruption maybe)? Or should we point out how
+% clean it is if we knew t (time of disruption), and later treat that as an unknown
+% latent per pair?
+% TODO (structure): consider stating wdot = A w generally in Section~\ref{sec:linear}
+% and only specializing T-tilde and C here.
+For reasons that will become clearer below, we rewrite the second-order differential
+equation above (Equation~\ref{eq:eom-timedep}) as a system of first-order differential
+equations by defining the 6-dimensional relative phase-space position
+\begin{equation}
+  \vec{w} = \transp{(\vec{\delta}, \vec{\gamma})},  \label{eq:w}
+\end{equation}
+so that the equations of motion can be written simply as
+\begin{equation}
+  \dot{\vec{w}} = \mat{A} \, \vec{w} \label{eq:linear-eom}
+\end{equation}
+where the $6 \times 6$ matrix $\mat{A}$ is defined as given by
+\begin{align}
+  \mat{A} &=
+    \begin{pmatrix}
+      \mat{0} & \mat{I} \\
+      -\tilde{\mat{T}} & \mat{C}
+    \end{pmatrix} \label{eq:A} \\
+  \tilde{\mat{T}} &=
+    \begin{pmatrix}
+      T_{xx} - \Omega^2 & 0 & 0 \\
+      0 & T_{yy} - \Omega^2 & 0 \\
+      0 & 0 & T_{zz}
+    \end{pmatrix} \\
+  \mat{C} &=
+    \begin{pmatrix}
+      0 & 2 \, \Omega & 0 \\
+      -2 \, \Omega & 0 & 0 \\
+      0 & 0 & 0
+    \end{pmatrix} \quad ,
+\end{align}
+where $\mat{0}$ is the $3 \times 3$ zero matrix, $\mat{I}$ is the $3 \times 3$ identity
+matrix, $\tilde{\mat{T}}$ is an effective tidal matrix that includes the centrifugal
+term from the rotating frame, and $\mat{C}$ is the Coriolis matrix.
+% TODO: Hamiltonian => eigenvalues come in +/- lambda pairs (here 0, 0, +/-i kappa,
+% +/-i nu); the zero eigenvalue is a Jordan block (the shear), not diagonalizable.
+For the unforced shearing sheet, this system is Hamiltonian: the flow generated by
+$\mat{A}$ preserves phase-space volume ($\mathrm{Tr}(\mat{A}) = 0$) and its eigenvalues
+come in conjugate pairs.
+We emphasize this because in Section~\ref{sec:stochastic-forcing} we will break this
+Hamiltonian structure by adding stochastic forcing, which drives diffusion in phase
+space.
+
+
+\subsubsection{Guiding-center and epicycle variables}
+\label{sec:ss-normal}
+
+\todo{Structure:
+  \begin{itemize}
+    \item Change variables $\vec{w} = \mat{M}\,\vec{u}$ to the normal form of $\mat{A}$:
+      guiding-center pair ($\delta x_g \propto \Delta L_z \propto \gamma_y + 2\Omega\,\delta_x$,
+      and $\delta y_g$), radial epicycle complex amplitude, vertical complex amplitude.
+    \item $\mat{M}$ is symplectic ($\det = 1$), so densities transform trivially.
+    \item Point out these are the linearized action-angle variables: $\Delta L_z$,
+      $\Delta\theta_\phi$, and $\sqrt{2J}\,e^{i\theta}$ for $R$ and $z$ (Poincar\'e form,
+      since $\theta_R$, $\theta_z$ are ill-defined as $J \to 0$).
+  \end{itemize}
+}
+
+\subsubsection{Deterministic evolution}
+\label{sec:ss-deterministic}
+
+\todo{Structure: three decoupled blocks. $\delta y_g$ grows linearly with $\delta x_g\,t$
+  (shear); the epicycle and vertical amplitudes rotate at $\kappa$ and $\nu$.
+  Ensemble from initial spread: $\mat{V}(t) = \mat{K}\mat{V}_0\transp{\mat{K}}$
+  (notes/phase-mixing.tex; Jacobi-radius initial conditions).}
+
+% TODO:
+For an ensemble of pairs with slightly different initial conditions (separations and
+relative velocities) all created at the same time, on the same barycenter orbit, and
+evolved in a smooth background potential, we can analytically estimate the scaling of
+the variance of the ensemble.
+
+it is a well-known result that
+\begin{equation}
+  \Sigma_{yy} \propto t^2
+\end{equation}
+
+% TODO: the Sigma_yy propto t^2 above is the no-noise initial-spread result (V, not
+% Sigma) -- reconcile with the paragraph's framing.
+
+\subsubsection{Stochastic forcing}
+\label{sec:stochastic-forcing}
+
+% White noise from passing stars (analytic) vs. ISM-driven (Modak+26, Winter-Granic+26;
+% simulation)
+
+\todo{Structure: white noise $\mat{Q} = S_0\,\mathrm{diag}(\mat{0}, \mat{I})$ mapped into the
+  normal-form variables. Guiding-center block (initial spread $a$, diffusion $D \propto S_0$):
+  $\mathrm{Var}(\Delta L_z) = a + Dt$,
+  $\mathrm{Cov}(\Delta L_z, \Delta\theta_\phi) = \Omega'(at + Dt^2/2)$,
+  $\mathrm{Var}(\Delta\theta_\phi) = \Omega'^2(at^2 + Dt^3/3)$.
+  Epicycle and vertical amplitudes$^2$ grow $\propto t$. Cite Jiang \& Tremaine for $t^3$
+  (notes/positioning.tex).}
+
+\todo{
+  State the key scalings, with derivations deferred to an appendix or citation:
+  without noise, an initial spread gives $\mathrm{Var}(\delta_y) \propto t^2$ with
+  $\delta_x$, $\delta_z$ bounded; with white-noise velocity diffusion of strength $S_0$,
+  $\mathrm{Var}(\delta_y) \propto S_0 t^3$ \citep[consistent with][]{Jiang:2010} while
+  $\mathrm{Var}(\delta_x), \mathrm{Var}(\delta_z) \propto S_0 t$.
+  So the aspect ratio ($\propto t^2$) tracks age, and the amplitude tracks $S_0$.
+  Separating initial-spread phase mixing ($t^2$) from diffusion ($t^3$) is essential
+  for Section~\ref{sec:diffusion}.
+}
+
+\subsubsection{Separating age and diffusion}
+\label{sec:ss-clocks}
+
+\todo{Structure:
+  \begin{itemize}
+    \item Action spread alone measures only $D\,t$: $S_0$ and age are degenerate.
+    \item The tilt and aspect of the $(\Delta L_z, \Delta\theta_\phi)$ ellipse fix $t$,
+      which breaks the degeneracy.
+    \item Work at known $t$ here; in Section~\ref{sec:model-comoving} $t$ becomes a
+      per-pair latent marginalized over $p(t \given \vec{\alpha})$.
+    \item Note why $\mathrm{Var}(\Delta J \given \Delta\theta)$ is not a clean diagnostic:
+      $\Delta\theta \propto \Delta J\,t$, so conditioning on $\Delta\theta$ selects on
+      $\Delta J$.
+    \item Back to $(\vec{\delta}, \vec{\gamma})$:
+      $\mat{\Sigma}(t) = \mat{M}\,\mat{\Sigma}_u(t)\,\transp{\mat{M}}$; full closed form in
+      the appendix (check against notes/stochastic-covariance.tex late-time limits).
+  \end{itemize}
+}
+
+% TODO (structure): the todo below is largely superseded by the outline above; prune
+% when writing.
+\todo{Derivations (main text or appendix):
+  \begin{itemize}
+    \item Full closed-form $\mat{\Sigma}(t)$ for white noise in the shearing sheet,
+      including $\Sigma_{\delta_x\delta_y}$ and the $\delta$--$\gamma$ blocks, not just
+      late-time asymptotics (start from notes/stochastic-covariance.tex).
+    \item Total covariance: $\mat{K}\mat{V}_0\transp{\mat{K}} + \mat{\Sigma}_{\rm noise}$.
+      Crossover time $t_\times \sim \sigma_{v,0}^2 / S_0$, where diffusion overtakes the
+      initial spread.
+      \textbf{Feasibility check, do first:} with $\sigma_{v,0} \sim 0.3\kms$ and
+      $S_0 \sim 2\times10^{-5}\,(\unit{\km\per\s})^2\,\unit{\mega\year^{-1}}$,
+      $t_\times \sim$ a few Gyr. If so, the diffusion signal is comparable to the
+      initial-condition spread, and the initial-condition model matters a lot.
+    \item Tilt angle of the $(\delta_1, \delta_2)$ covariance ellipse,
+      $\tan 2\theta = 2\Sigma_{12}/(\Sigma_{11} - \Sigma_{22})$. It is independent of
+      $S_0$, so it is a second age clock alongside the aspect ratio.
+    \item Guiding-center variables: without noise, $\gamma_y + 2\Omega\,\delta_x$
+      ($\propto \Delta L_z$) is conserved. With noise it random-walks
+      ($\mathrm{Var} \propto S_0 t$), and $\delta_y$ integrates it ($\propto t^3$).
+      This suggests an action--angle version of the representation:
+      $\Delta\vec{J}$ diffuses linearly and is not inflated by phase mixing, while
+      $\Delta\vec{\theta} \approx \Delta\vec{\Omega}\,t$ gives a per-pair age
+      (as in stream age dating). Then $\mathrm{Var}(\Delta \vec{J} \given t)$ measures
+      $S_0$ almost directly.
+  \end{itemize}
+}
+
+\subsection{Generic barycenter orbits in action-angle coordinates}
+\label{sec:action-angle}
+
+\todo{Structure (keep short in the main text; details to the appendix):
+  \begin{itemize}
+    \item $\Delta\vec{J}$, $\Delta\vec{\theta}$ for a pair via the Jacobian
+      $\partial(\vec{J},\vec{\theta})/\partial(\vec{x},\vec{v})$ at the barycenter: linear in
+      $\vec{w}$, unit Jacobian. A potential is needed only for $J_R$, $J_z$;
+      $\Delta L_z$ is potential-free.
+    \item No noise: $\Delta\vec{J}$ constant,
+      $\Delta\vec{\theta} = \Delta\vec{\theta}_0 + \mat{H}\,\Delta\vec{J}\,t$ with
+      $\mat{H} = \partial\vec{\Omega}/\partial\vec{J}$ (a two-particle stream; Sanders \&
+      Binney 2013; Bovy 2014).
+    \item Noise: orbit-averaged
+      $\mat{D}_J = \langle (\partial\vec{J}/\partial\vec{v})\,\mat{D}\,
+      \transp{(\partial\vec{J}/\partial\vec{v})} \rangle$; same $t$, $t^2$, $t^3$ structure
+      as Section~\ref{sec:stochastic-forcing}.
+    \item $J_R, J_z \to 0$ recovers Section~\ref{sec:shearing-sheet}; the shear direction is
+      the principal eigenvector of $\mat{H}$.
+    \item Caveats: Poincar\'e variables at small $J$; correlated forcing (separation
+      smaller than the perturber scale) suppresses relative diffusion
+      (notes/colored-noise.tex; Discussion).
+  \end{itemize}
+}
+
+\subsection{Binary-centric coordinates}
+\label{sec:binary-coords}
+
+% TODO (structure): this now follows Section~\ref{sec:action-angle}; reframe from
+% "generalization of the shearing sheet" to "potential-free observational proxy for the
+% shear direction given by H".
+Generic orbits are not circular, so a natural generalization of the shearing sheet is
+a frame defined by the instantaneous barycentric position $\vec{x}_{\mathrm{bary}}$
+and velocity $\vec{v}_{\mathrm{bary}}$:
+\begin{align}
+  \hat{e}_2 &= \frac{\vec{v}_{\mathrm{bary}}}{|\vec{v}_{\mathrm{bary}}|}, \\
+  \hat{r}   &= \frac{\vec{x}_{\mathrm{bary}}}{|\vec{x}_{\mathrm{bary}}|}, \\
+  \hat{e}_3 &= \frac{\hat{r} \times \hat{e}_2}{|\hat{r} \times \hat{e}_2|}, \\
+  \hat{e}_1 &= \hat{e}_2 \times \hat{e}_3.
+\end{align}
+For a circular orbit in the midplane these reduce to the shearing-sheet
+$(\hat{x}, \hat{y}, \hat{z})$ directions.
+The frame is defined purely by the pair's own kinematics, so it applies to any
+barycenter orbit without a global coordinate system.
+Shear acts primarily along $\hat{e}_2$, so disrupted pairs should be elongated along
+$\delta_2$, and the $\delta$--$\gamma$ correlations encode the tidal tensor projected
+onto this basis.
+
+\todo{Structure: $\hat{e}_2$ approximates the $\mat{H}$ shear direction of
+  Section~\ref{sec:action-angle} mapped to configuration space; misalignment angle vs.\
+  $J_R$ and orbital phase goes to the appendix.}
+
+\todo{
+  Relation to spacecraft relative-motion frames (VNC / LVLH; Clohessy--Wiltshire).
+  Show the expected distribution in $(\delta_1, \delta_2, \delta_3)$ vs.\ a scalar
+  separation. The frame needs $\vec{v}_{\mathrm{bary}}$, and hence an RV; DR4's
+  $\sim 85$ million RVs make this practical (Section~\ref{sec:model}).
+  \begin{itemize}
+    \item Derivation: how well does $\hat{e}_2$ track the true shear direction on
+      eccentric orbits? Misalignment angle vs.\ $J_R$ (and orbital phase), from
+      integrating pairs in a realistic potential. Sets where the frame stops being
+      useful.
+    \item Derivation: the rotation from heliocentric differences to the
+      binary-centric frame has unit Jacobian, so densities transform trivially. Note it.
+  \end{itemize}
+}
+
+\todo{Figures for this section:
+  \begin{itemize}
+    \item Simulated population (\texttt{scripts/simulate\_population.py}) in
+      $(\delta_1,\delta_2)$, $(\delta_1,\delta_3)$, $(\delta_2,\gamma_2)$ at several ages;
+      no-noise vs.\ white-noise columns. Some of this exists in \texttt{scripts/plots/}.
+    \item The same population in heliocentric observables (on-sky separation,
+      $\Delta\mu$, $\Delta d$). The anisotropic structure is smeared out, which
+      motivates the frame.
+    \item Aspect ratio and tilt angle vs.\ $t$ for several $S_0$ (the age clock),
+      and covariance amplitude vs.\ $t$ (the diffusion meter).
+    \item Optional: $|\Delta\vec{J}|$ vs.\ $|\Delta\vec{\theta}|$ for the simulated
+      population.
+  \end{itemize}
+}
+
+\todo{Revised figure list (merge with the list above):
+  \begin{itemize}
+    \item Guiding-center plane $(\Delta L_z, \Delta\theta_\phi)$ for a simulated population:
+      a wedge of fixed-$t$ lines without noise vs.\ thickened with noise; plus epicycle and
+      vertical amplitude$^2$ vs.\ $t$. Main theory figure.
+    \item $(\delta_1,\delta_2)$, $(\delta_1,\delta_3)$, $(\delta_2,\gamma_2)$ at several ages,
+      noise vs.\ no noise.
+    \item Heliocentric observables (motivates the frame).
+    \item Optional: misalignment of $\hat{e}_2$ from the $\mat{H}$ direction vs.\ $J_R$.
+  \end{itemize}
+}
+
+
+\section{Forward model}
+\label{sec:model}
+
+\subsection{Overview: pairs as a Poisson point process}
+\label{sec:model-overview}
+
+\todo{
+  \begin{itemize}
+    \item Model the candidate pairs inside a fixed search window $W$
+      (Section~\ref{sec:pair-catalog}) as an inhomogeneous Poisson process in pair space.
+      Equivalently, model the 6D two-point correlation function of the catalog: the
+      pair intensity is $\lambda_1(i)\,\lambda_1(j)\,[1 + \xi(\vec{\delta},\vec{\gamma})]$.
+      The ``1'' is the background (chance pairs) and $\xi$ is the comoving signal.
+    \item For each catalog star $i$, the companions $j$ inside $W$ have intensity
+      \begin{equation*}
+        \lambda(\vec{\delta},\vec{\gamma} \given i) =
+          \lambda_{\rm bg}(\vec{\delta},\vec{\gamma} \given i)
+          + \lambda_{\rm co}(\vec{\delta},\vec{\gamma} \given i)
+          \;[+\, \lambda_{\rm cl}(\vec{\delta},\vec{\gamma} \given i)] \quad .
+      \end{equation*}
+    \item Likelihood, using unordered pairs counted once:
+      \begin{equation*}
+        \ln\mathcal{L} = \sum_{(i,j) \in W} \ln \lambda(\hat{\vec{w}}_{ij} \given i)
+          \;-\; \tfrac{1}{2}\sum_i \int_W \lambda(\vec{w} \given i)\,\dd^6 w \quad .
+      \end{equation*}
+      The integral term sets the normalization, so absolute rates (number of comoving
+      companions per star) come out, not just fractions.
+    \item Membership probability for a pair:
+      $q_{ij} = \lambda_{\rm co}/(\lambda_{\rm bg} + \lambda_{\rm co} + \lambda_{\rm cl})$.
+    \item This is a composite (pseudo-)likelihood, because a star can appear in several
+      pairs. That is fine at low pair density, but posterior widths may be too narrow.
+      Check with a bootstrap over stars or sky patches.
+    \item Why a window and not all pairs: the cut is defined on \emph{observed}
+      quantities and is applied identically to data and model. The likelihood is
+      truncated to $W$ and normalized over $W$, so the cut costs information but adds
+      no bias.
+  \end{itemize}
+}
+
+\subsection{Comoving component}
+\label{sec:model-comoving}
+
+\todo{
+  \begin{itemize}
+    \item $\lambda_{\rm co}(\vec{w} \given i) = \eta_i\, p_{\rm obs}(\vec{w} \given
+      \vec{\theta}, \mathrm{orbit}_i)\, S_j(\vec{x}_i + \vec{\delta})$, where:
+      \begin{itemize}
+        \item $\eta_i$: expected number of disrupted companions per star. Could depend
+          on mass, $R_g$, or age; this is the ``rate'' result.
+        \item $S_j$: probability that the companion makes it into the catalog (selection
+          function at the companion's position and magnitude, including the RV
+          selection). It matters because $|\vec{\delta}|$ up to $\sim 100$ pc is not
+          small compared to heliocentric distance.
+        \item $p_{\rm obs}$: the dynamical model convolved with the pair's errors,
+          $\int \dd t\, p(t \given \vec{\alpha})\,
+          \mathcal{N}(\hat{\vec{w}} \given \vec{0}, \mat{V}(t) + \mat{\Sigma}(t; S_0,
+          \mathrm{orbit}_i) + \mat{C}_{ij})$. Gaussian in $\vec{w}$, so the $t$ integral
+          can be a quadrature grid or a mixture of Gaussians.
+      % TODO (structure): Sigma(t) computed in action-angle variables
+      % (Section~\ref{sec:action-angle}) and mapped to w; t latent per pair.
+      \end{itemize}
+    \item Ingredients: disruption-time distribution $p(t \given \vec{\alpha})$, initial
+      conditions at ionization (Jacobi radius, $v \sim 0.3\kms$; covariance
+      $\mat{V}_0$), diffusion rate $S_0$ (possibly $S_0(R_g, J_z)$). Evolve with the
+      linearized EOM plus noise (\texttt{scripts/simulate\_population.py}), checked
+      against the shearing-sheet analytics.
+    \item Normalization: $\int_W p_{\rm obs}$ is the fraction of companions that land
+      inside the window. It depends only on orbit, errors and $\vec{\theta}$, so it can be
+      tabulated on a grid in $(R_g, J_z, \text{error level})$, or estimated by Monte Carlo.
+  \end{itemize}
+}
+
+\subsection{Background (chance-pair) component}
+\label{sec:model-background}
+
+\todo{
+  \begin{itemize}
+    \item Chance pairs are pairs of unrelated stars, so their intensity is the
+      catalog's \emph{one-point} 6D density at the companion's location:
+      $\lambda_{\rm bg}(\vec{\delta},\vec{\gamma} \given i) =
+      \rho_{\rm obs}(\vec{x}_i + \vec{\delta})\, f_{\rm obs}(\vec{v}_i + \vec{\gamma}
+      \given \vec{x}_i + \vec{\delta})$.
+      ``obs'' means as observed: the selection function is already included, and is
+      never modeled separately for this term.
+    \item Simplification: the window in $\gamma$ (a few $\unit{\km\per\s}$) is narrow
+      compared to the field velocity DF ($\sigma \sim 20$--$40\kms$), so $f_{\rm obs}$ is
+      nearly constant across the window. The background is a \emph{flat floor} in
+      $\vec{\gamma}$, and the comoving signal is a spike at $|\vec{\gamma}| \lesssim
+      1\kms$. Error convolution of the background can be neglected too.
+    \item Estimating $f_{\rm obs}(\vec{v} \given \vec{x})$: velocity KDE or Gaussian
+      mixture fit in spatial cells, with bandwidth $\sim 3$--$5\kms$ (larger than the
+      $\gamma$ window). Moving groups (Hyades, Sirius, \dots) are extended in space,
+      so they are one-point structure and get absorbed into the background
+      automatically.
+    \item Estimating $\rho_{\rm obs}(\vec{x})$: KDE of catalog positions on scales of
+      $\sim$ tens of pc, or a smooth density times selection-function model
+      (e.g., \texttt{gaiaunlimited}). It needs to capture the vertical gradient
+      ($h_z \sim 300$ pc vs.\ $d_{\max} \sim 100$ pc) and the magnitude-limited falloff
+      with distance.
+    \item \textbf{Leave-out}: when estimating the background around star $i$, exclude
+      $i$ and its candidate companions. Otherwise real comoving signal leaks into the
+      background estimate.
+    \item Robustness option: give each spatial cell a free background amplitude
+      $A_c$ (with a hierarchical prior centered on the KDE estimate). The flat floor
+      in $\gamma$ at $1$--$3\kms$ then constrains the amplitude from the data.
+    \item Analytic check (closed form, for numbers): for an isotropic Gaussian DF,
+      expected chance companions per star
+      $\sim n\,\tfrac{4\pi}{3}d_{\max}^3 \cdot \tfrac{4\pi}{3}g_{\max}^3 /
+      (4\pi\sigma^2)^{3/2}$. Near the Sun, with $n_{\rm RV} \sim 0.03\,\unit{\parsec^{-3}}$
+      (\todo{check for DR4}), $d_{\max} = 100$ pc, $g_{\max} = 2\kms$, and
+      $\sigma = 30\kms$, this gives \textbf{a few chance companions per star}.
+  \end{itemize}
+}
+
+\subsection{Observational model: Gaia uncertainties and systematics}
+\label{sec:model-obs}
+
+\todo{
+  \begin{itemize}
+    \item \textbf{Likelihood in observed space.} Instead of converting to
+      $(\vec{x},\vec{v})$ with $1/\varpi$, have the model predict each star's observed
+      $(\varpi, \mu_{\alpha*}, \mu_\delta, v_r)$ and compare in that space, where errors
+      are close to Gaussian. Marginalize the two true distances per pair, which are
+      linked through $\delta_{\rm los}$ in the comoving term (2D quadrature or a Laplace
+      approximation). Keep the $\varpi/\sigma_\varpi$ cut only to control cost; since it
+      is a cut on observed data, it belongs in the selection model.
+    \item \textbf{Parallax zero-point.} Apply the official recipe (DR3: Lindegren et al.\
+      2021, a function of $G$, color/$\nu_{\rm eff}$, ecliptic latitude, and 5p vs.\ 6p
+      solution, via \texttt{gaiadr3\_zeropoint}; DR4: its own recipe) \emph{before}
+      defining the window. Add a residual global offset $\Delta\varpi_0$ (and maybe a
+      $G$-dependent term) as a nuisance parameter with a prior of
+      $\sim 10\,\unit{\micro as}$.
+      \begin{itemize}
+        \item Why it matters for pairs: the zero-point depends on $G$ and color, so it
+          does \emph{not} cancel between components of different brightness. At
+          $\varpi = 1$ mas, a $10\,\unit{\micro as}$ differential offset is a $\sim 10$ pc
+          shift in $\delta_{\rm los}$, comparable to the signal. It also biases
+          $v_{\rm tan} \propto \mu/\varpi$.
+      \end{itemize}
+    \item \textbf{Uncertainty underestimation.} Inflate the reported errors with a
+      factor $f(G, \mathrm{RUWE}, \ldots)$. For EDR3, El-Badry, Rix \& Heintz (2021)
+      found parallax errors underestimated by up to $\sim 30\%$ for bright stars,
+      calibrated \emph{using wide binaries}. Either adopt their calibration or refit it
+      for DR4 (next bullet).
+    \item \textbf{Built-in calibration sample.} Bound wide binaries
+      ($s \lesssim 0.1$ pc) have the same true parallax, and orbital $\Delta v \ll$ errors
+      at most distances. The distribution of $\Delta\varpi/\sigma_{\Delta\varpi}$ (and of
+      $\Delta\mu$) should be unit normal. Fit the error-inflation and differential
+      zero-point nuisance parameters on them, then propagate to the comoving fit.
+      This is the same catalog search at small $d_{\max}$.
+    \item \textbf{Full astrometric covariance.} Use Gaia's $5\times5$ per-star
+      covariance (the $\varpi$--$\mu$ correlation coefficients), not just diagonal
+      errors.
+    \item \textbf{Correlated systematics between pair members.} Gaia's parallax and
+      proper-motion systematics are spatially correlated on small angular scales
+      ($\sim 10\,\unit{\micro as}$, $\sim 10$--$20\,\unit{\micro as\per\year}$; Lindegren
+      et al.\ 2021; Vasiliev \& Baumgardt 2021). Put the angular covariance function
+      $V(\theta_{ij})$ into the cross-covariance blocks of $\mat{C}_{ij}$. Close pairs
+      partially cancel these systematics in relative quantities.
+    \item \textbf{RVs.} Use the DR4 RV zero-point / magnitude-dependent corrections
+      (DR3: Katz et al.\ 2023 for faint $G_{\rm RVS}$), and inflate RV errors (also
+      calibrated on bound binaries).
+      \begin{itemize}
+        \item Physical RV offsets between components: gravitational redshift
+          ($\sim 0.6\kms$ for dwarfs vs.\ $\sim 0.05\kms$ for giants) and convective
+          blueshift differ with stellar type. They are comparable to the expected
+          $\gamma_{\rm los}$. Correct them with the data-driven calibration in
+          Section~\ref{sec:rv-zp}.
+      \end{itemize}
+    \item \textbf{Geometry.} Compute $\vec{\delta}$ and $\vec{\gamma}$ exactly in
+      Cartesian coordinates (no small-angle approximations), since pairs out to 100 pc
+      can be far apart on the sky. The solar motion and $R_\odot$ uncertainties are
+      common to both stars and nearly cancel in relative quantities, but they matter
+      for actions and $R_g$.
+  \end{itemize}
+}
+
+\subsection{Data-driven RV zero-point calibration (preliminary step)}
+\label{sec:rv-zp}
+
+\todo{
+  A separate step, run before (not simultaneously with) the comoving fit. It produces
+  corrected RVs and an error model that the main fit takes as fixed inputs.
+  \begin{itemize}
+    \item \textbf{Model.} Observed RV:
+      $v_{r,\rm obs} = v_{r,\rm true} + Z(T_{\rm eff}, \log g, [\mathrm{M/H}],
+      G_{\rm RVS}) + \epsilon$. $Z$ absorbs gravitational redshift, convective
+      blueshift, Gaia template mismatch, and the faint-magnitude trend.
+    \item \textbf{Calibrators: bound wide binaries.} Same systemic velocity, so
+      \begin{equation*}
+        \Delta v_{r,\rm obs} = Z(\vec{\theta}_1) - Z(\vec{\theta}_2) + v_{\rm orb,los}
+          + \epsilon_1 - \epsilon_2 \quad .
+      \end{equation*}
+      \begin{itemize}
+        \item Take them from the same pair search at small $d_{\max}$. Choose
+          separations $\sim 2\times10^3$--$2\times10^4$ AU: wide enough that orbital
+          motion is small
+          ($v_{\rm orb} \sim 0.9\kms\,(M/2M_\odot)^{1/2}(s/10^3\,\mathrm{AU})^{-1/2}$),
+          close enough that chance alignments are negligible.
+        \item Treat orbital motion as extra variance with a known form:
+          $\sigma^2_{\rm orb}(s_{\rm proj}, M)$ from Monte Carlo over orbital phase,
+          inclination, and an eccentricity distribution, with masses from isochrones.
+          Optionally use the full non-Gaussian kernel.
+        \item Reject or flag spectroscopic binaries and triples using DR4 epoch RVs /
+          RV variability. Also include an outlier mixture component.
+      \end{itemize}
+    \item \textbf{Optional extra calibrators: open-cluster members.} Each cluster gets a
+      free mean RV, with internal dispersion $\sim 0.5$--$1\kms$ as extra variance.
+      Clusters contain both giants and dwarfs, which helps pin down the $\log g$
+      dependence; giant+dwarf wide binaries are rare. M67 is the classic case
+      (Pasquini et al.\ 2011, gravitational redshift).
+    \item \textbf{Functional form for $Z$.} Low-order polynomial or tensor-product
+      B-spline in $(T_{\rm eff}, \log g)$, plus terms in $[\mathrm{M/H}]$ and
+      $G_{\rm RVS}$. A GP is possible but probably overkill. Fit the RV error-inflation
+      factor $f(G_{\rm RVS}, \ldots)$ at the same time, since both come from the same
+      residuals.
+    \item \textbf{Absolute zero-point is unconstrained}, because only differences enter.
+      Fix $Z = 0$ at a reference type (e.g., a solar-like dwarf). That is enough here:
+      we only need relative RVs (and the absolute RV matters little for actions at the
+      $0.5\kms$ level).
+    \item \textbf{Physics prior / check.} Gravitational redshift
+      $v_{\rm gr} = GM/(Rc) = \sqrt{G M g}/c$ (Sun: $0.636\kms$), with $M$ from
+      isochrones, plus a convective-blueshift trend with $T_{\rm eff}$. Either use this
+      as the mean function and fit only the residual, or fit freely and compare
+      afterwards. The comparison is a nice side result.
+    \item \textbf{Coverage.} Where calibrator pairs are sparse in
+      $(T_{\rm eff}, \log g)$, $Z$ is poorly constrained. Propagate its posterior
+      uncertainty into $\mat{C}_{ij}$ as a covariance term that is correlated between
+      stars of similar type. Plot the calibrator density in the Kiel diagram.
+    \item \textbf{Validation.}
+      \begin{itemize}
+        \item Held-out calibrator pairs: normalized residuals
+          $\Delta v_r / \sigma$ should be unit normal across the Kiel diagram.
+        \item The same $Z$ should apply to comoving pairs; check that their
+          $\gamma_{\rm los}$ is not correlated with $\Delta \log g$ or $\Delta T_{\rm eff}$
+          after correction.
+      \end{itemize}
+    \item \textbf{Figures.}
+      \begin{itemize}
+        \item $Z(T_{\rm eff}, \log g)$ map over the Kiel diagram, with calibrator
+          density.
+        \item $\Delta v_r$ vs.\ $\Delta \log g$ before and after correction.
+        \item Inferred $Z$ vs.\ the gravitational-redshift + convective-blueshift
+          prediction.
+      \end{itemize}
+  \end{itemize}
+}
+
+\subsection{Other correlated structure}
+\label{sec:model-other}
+
+\todo{
+  \begin{itemize}
+    \item Open clusters, dissolving clusters, and young associations are compact in
+      \emph{both} position and velocity, so they are two-point structure that the
+      background does not absorb. Options: mask known clusters (e.g., Hunt \& Reffert
+      catalog), add a cluster component $\lambda_{\rm cl}$ (another, broader $\xi$), or
+      flag connected components of the pair graph with more than $k$ members.
+    \item Triples and unresolved binaries: RV jitter inflates $\gamma_{\rm los}$. Inflate
+      $\mat{C}_{ij}$ using DR4 RV-variability and acceleration flags, or use a
+      mixture with an inflated-error component.
+    \item Bound wide binaries ($\lesssim 1$ pc): either exclude with a minimum separation,
+      or add a component that connects to El-Badry et al.\ (2021).
+  \end{itemize}
+}
+
+\todo{Figures:
+  \begin{itemize}
+    \item Graphical model / schematic of the generative model.
+    \item Error budget: $\sigma_\gamma$ vs.\ distance for DR4 (with and without RVs)
+      against the predicted $|\vec{\gamma}|$ at several ages.
+  \end{itemize}
+}
+
+
+\section{Searching for comoving pairs in Gaia}
+\label{sec:search}
+
+\todo{
+  Develop and validate on DR3, then apply to DR4. Membership probabilities from the
+  mixture model; comparison to existing catalogs.
+  \begin{itemize}
+    \item Validation: inject simulated pairs (known $S_0$, ages) into a mock Gaia
+      catalog; check recovery of membership and of $S_0$.
+    \item Watch for hierarchical triples and unresolved binaries (RV jitter inflates
+      $\gamma_{\rm los}$); flag them with DR4 RV variability and astrometric
+      acceleration solutions.
+  \end{itemize}
+}
+
+\subsection{From Gaia to the input pair catalog}
+\label{sec:pair-catalog}
+
+\todo{
+  The principled first step: choose a window $W$ on \emph{observed} quantities, wide
+  enough that its edge is background-dominated, and fold the same $W$ into the
+  likelihood (Section~\ref{sec:model-overview}). Then do an all-pairs radius search in a
+  scaled 6D space, which costs about $N \log N$, not $N^2$.
+  \begin{enumerate}
+    \item \textbf{Parent sample.} DR4 stars with RVs and good astrometry. First apply
+      the parallax zero-point and RV corrections and inflate the errors
+      (Section~\ref{sec:model-obs}); then cut on $\varpi/\sigma_\varpi > 10$ (so point
+      estimates are fine for the pair search) plus an RV quality cut. Keep high-RUWE and RV-variable stars but flag them.
+      Choose the distance limit from the error budget, requiring
+      $\sigma_\gamma(d) \lesssim g_{\max}/3$. Record every cut: the comoving term needs
+      the selection function $S_j$.
+    \item \textbf{6D phase space.} Transform to Galactocentric $(\vec{x}, \vec{v})$ from
+      point estimates, \emph{for the search only}. The fit itself uses the
+      observed-space likelihood with full Gaia covariances
+      (Section~\ref{sec:model-obs}).
+    \item \textbf{Error calibration.} Run the search at small $d_{\max}$ to get bound
+      wide binaries, and fit error inflation and differential zero-point terms on them.
+      Fit the RV zero-point $Z(T_{\rm eff}, \log g, \ldots)$ on the same sample
+      (Section~\ref{sec:rv-zp}), then apply the corrections to the parent sample.
+    \item \textbf{Window.} Use an ellipsoid
+      $|\vec{\delta}|^2/d_{\max}^2 + |\vec{\gamma}|^2/g_{\max}^2 \le 1$, e.g.\
+      $d_{\max} \sim 100$--$200$ pc and $g_{\max} \sim 2$--$5\kms$. Choose $d_{\max}$
+      beyond the expected horizon (Section~\ref{sec:contamination}) and $g_{\max}$ a
+      few times (signal + errors), so the window edge is all background.
+      \begin{itemize}
+        \item A fixed window on observed quantities (not error-inflated) keeps the
+          normalization simple. Pairs with large errors scatter out of $W$, which loses
+          information but is accounted for in $\int_W p_{\rm obs}$.
+      \end{itemize}
+    \item \textbf{Candidate pairs.} Scale coordinates to
+      $(\vec{x}/d_{\max}, \vec{v}/g_{\max})$; then $W$ is a unit ball, and a single
+      KD-tree radius query returns all pairs (\texttt{scipy.spatial.cKDTree.query\_pairs}
+      or equivalent). Parallelize by spatial tiles of $\sim 1$ kpc with $d_{\max}$
+      buffers, deduplicating across tiles.
+      \begin{itemize}
+        \item Expected size: a few chance companions per star near the Sun, fewer at
+          larger distance, so roughly $10^8$ pairs at most. That is tens of GB:
+          storable. \todo{Check with real DR4 densities. Shrink $g_{\max}$ if needed.}
+      \end{itemize}
+    \item \textbf{Per-pair quantities.} Binary-centric $(\hat{\vec{\delta}},
+      \hat{\vec{\gamma}})$; error covariance $\mat{C}_{ij}$ rotated into the frame;
+      barycenter actions and $R_g$; the background intensity $\lambda_{\rm bg}$ at the
+      pair (leave-out estimate); selection probability of the companion.
+    \item \textbf{Per-star quantities} for the integral term: the background count
+      expected inside $W$ (an integral of the smooth one-point density) and the tabulated
+      $\int_W p_{\rm obs}$.
+    \item \textbf{Fit.} Poisson pair-process likelihood for $(S_0, \vec{\alpha}, \eta,
+      \vec{\theta}_{\rm IC}, A_c, \ldots)$; then membership probabilities $q_{ij}$.
+    \item \textbf{Null tests.}
+      \begin{itemize}
+        \item Run the full pipeline on a velocity-shuffled catalog: swap velocities
+          among stars in the same spatial cell, which kills the comoving signal but keeps
+          the one-point DF. It should return $\eta \approx 0$.
+        \item Run on a mock with injected pairs and check recovery of $S_0$ and
+          $\vec{\alpha}$.
+      \end{itemize}
+  \end{enumerate}
+}
+
+\todo{Extension: companions without RVs. For each RV star, predict the companion's
+proper motion at its sky position assuming $\vec{\gamma} \approx 0$, including the
+perspective correction. Search in 5D (sky position, $\varpi$, $\mu$) around that
+prediction, and marginalize the companion's RV in $p_{\rm obs}$. This greatly increases
+the number of faint, low-mass companions.}
+
+\todo{Figures:
+  \begin{itemize}
+    \item Distribution of membership probabilities; sky / Galactic $(R, z)$ map of the
+      catalog.
+    \item Separation distribution from bound binaries (El-Badry et al.\ 2021 range) out
+      to $\sim 100$ pc: is there a smooth continuation, a break at the Jacobi radius,
+      a secondary peak as JT predict?
+    \item Stacked density of companions in $(\delta_1,\delta_2)$ and $(\delta_1,\delta_3)$:
+      the headline data figure, showing the predicted anisotropy.
+  \end{itemize}
+}
+
+\todo{Results to aim for: catalog size; fraction of stars with a comoving companion;
+measured anisotropy; comparison of the separation distribution to JT.}
+
+
+\section{Contamination from chance alignments}
+\label{sec:contamination}
+
+\todo{
+  Background component of the mixture model vs.\ shuffled or shifted catalogs. Purity
+  as a function of separation; where comoving pairs become indistinguishable from the
+  field ($\sim 10$--$100\,\unit{\parsec}$?).
+  \begin{itemize}
+    \item Derivation: the ``horizon'' separation where comoving-pair density equals the
+      chance-pair density, as a function of age, $S_0$, and local stellar density. This
+      is where pairs get ``lost in the crowd'' (the title). Compare to JT's $\sim 100$ pc.
+    \item The inner disk is denser, so it has more chance pairs \emph{and} faster
+      diffusion: the horizon shrinks there. That matters for
+      Section~\ref{sec:diffusion-gradient}.
+    \item The field is not Poisson: open clusters, dissolving clusters, associations, and
+      moving groups (e.g., Hyades stream) produce real correlated pairs that are not
+      disrupted binaries. Mask them, or add a mixture component for them.
+    \item Cross-check the model background against shifted or shuffled catalogs
+      (El-Badry et al.\ 2021 style).
+  \end{itemize}
+}
+
+\todo{Figures: purity vs.\ $|\vec{\delta}|$ and $|\vec{\gamma}|$; the horizon separation
+vs.\ $R_g$; model background vs.\ shifted-catalog counts.}
+
+
+\section{The diffusion rate}
+\label{sec:diffusion}
+
+\todo{
+  Inferred $S_0$ and how it compares to encounter-based estimates.
+  \begin{itemize}
+    \item Results: posterior on $S_0$ and on the disruption-time distribution. Compare
+      $S_0$ to stellar-encounter predictions. An excess suggests additional heating
+      (GMCs, spiral arms, subhalos); a match gives an upper limit on non-stellar forcing.
+    \item The disruption-time distribution gives a disruption \emph{rate}. Combined
+      with the bound wide-binary population, does it predict the wide-binary formation
+      fraction over the history of the disk?
+    \item Independent age check: for pairs with isochrone ages (turnoff/subgiant
+      stars) or chemical ages, test the predicted $t^2$ / $t^3$ scalings directly.
+      Stellar age is an upper bound on time since disruption.
+    \item Model checks: posterior predictive marginals in
+      $(\delta_1,\delta_2,\delta_3,\gamma_i)$; does a Gaussian fit, or are there heavy
+      tails from strong encounters?
+  \end{itemize}
+}
+
+\todo{Figures: $S_0$ posterior with theory bands; posterior predictive vs.\ data in the
+binary-centric marginals; disruption-time distribution.}
+
+\subsection{Dependence on guiding radius and actions}
+\label{sec:diffusion-gradient}
+
+\todo{
+  \begin{itemize}
+    \item Physics: the encounter rate scales with the local stellar density, which falls
+      as $\sim e^{-R/R_d}$ ($R_d \sim 3\,\unit{\kilo\parsec}$). Pairs that spend more time
+      in the inner disk should diffuse faster. The relevant quantity is the
+      orbit-averaged density, so parameterize by the barycenter's actions:
+      $J_\phi$ (equivalently the guiding radius $R_g$) for the radial dependence, and
+      $J_z$ because pairs with large vertical excursions spend time at low density.
+    \item Prediction: the velocity dispersion $\sigma$ of the perturbers also falls with
+      $R$, which partly cancels the density gradient. The classical estimate
+      $S_0 \propto \rho/\sigma$ and the spectral estimate $S_0 \propto \rho/\sigma^3$
+      (notes/forcing-spectra.tex) predict different gradients, possibly with opposite
+      signs. Work out $S_0(R_g, J_z)$ for a realistic disk model. The sign and slope of
+      the gradient may tell the two estimates apart.
+    \item Model: either fit $S_0$ independently in bins of $R_g$ (and $J_z$), or fit a
+      parametric form such as
+      $S_0 = S_{0,\odot}\exp[-(R_g - R_\odot)/R_S]$ inside the mixture model.
+      Range in $R_g$ accessible within the Gaia volume: about 5--11 kpc?
+    \item Confounders:
+      \begin{itemize}
+        \item The distribution of times since disruption may itself vary with $R_g$,
+          because of age gradients, radial migration, and a faster disruption rate in
+          denser regions. Fit it per bin or jointly with $S_0$; the aspect-ratio vs.\
+          amplitude split from Section~\ref{sec:shearing-sheet} is what makes this
+          possible.
+        \item The shearing-sheet frequencies $\kappa$, $\nu$, $\Omega$ also vary with
+          $R_g$, which changes the predicted shapes even at fixed $S_0$.
+          % TODO (structure): see Section~\ref{sec:action-angle} for kappa, nu, Omega, H
+          % varying with R_g.
+        \item Actions need RVs; use the DR4 RV sample (Section~\ref{sec:model}). The RV
+          selection function may vary with distance and direction, and so with $R_g$,
+          so it must be modeled to avoid a spurious gradient.
+      \end{itemize}
+  \end{itemize}
+}
+
+\todo{Figure: $S_0$ vs.\ $R_g$ (and $J_z$) with the classical $\rho/\sigma$ and spectral
+$\rho/\sigma^3$ predictions overplotted.}
+
+
+\section{Discussion}
+\label{sec:discussion}
+
+\todo{
+  \begin{itemize}
+    \item Limitations: non-Gaussian tails from strong encounters, non-circular orbits,
+      colored or anisotropic forcing (see notes), selection function.
+    \item Implications for MOND wide-binary tests: disrupted pairs and chance pairs as
+      contaminants at large separation.
+    \item Halo pairs: lower density means slower diffusion, so the horizon is larger. A
+      possible probe of subhalo forcing in a follow-up.
+    \item Link to stream heating (notes/stream-heating.tex): same machinery.
+  \end{itemize}
+}
+
+
+\section{Summary}
+\label{sec:summary}
+
+\todo{Write this.}
+
+
+\begin{acknowledgments}
+We thank
+David W. Hogg,
+Ryan Rubenzahl,
+Martin Weinberg,
+\todo{who else?}
+for helpful discussions that led to this work.
+
+The lead author's position on using AI tools in research and writing can be summarized
+as: use them as you would use a colleague.
+They can help with brainstorming, literature review, and organizing ideas, but the core
+intellectual work, derivations, and writing should be done by the authors themselves.
+As such, this work made use of Claude (Anthropic) as a tool to help provide entrypoints
+into the relevant literature and to help brainstorm the scope and outline of this
+work.
+All text was written by the authors, all derivations were done by the authors, and the
+associated code was developed using GitHub copilot as an assistant.
+\end{acknowledgments}
+
+\appendix
+
+\section{Appendix ideas}
+\todo{
+  \begin{itemize}
+    \item Closed-form shearing-sheet $\mat{\Sigma}(t)$ (white noise), all blocks.
+    \item Derivation of the chance-pair rate.
+    \item Frame misalignment on eccentric orbits.
+  \end{itemize}
+}
+\todo{Structure: closed-form $\mat{\Sigma}(t)$ via the normal-form variables of
+  Section~\ref{sec:ss-normal}; action-angle Jacobian, $\mat{H}$, $\mat{D}_J$ for eccentric
+  orbits, with the frame-misalignment calculation.}
+
+\bibliography{refs}{}
+\bibliographystyle{aasjournalv7}
+
+\end{document}
